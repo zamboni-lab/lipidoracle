@@ -1,0 +1,558 @@
+class,species_key,molecular_key,shorthand,subclass,polarity,rt_pos,rt_neg
+CAR,CAR 10:0,,CAR 10:0,Carnitines [CAR],ESI(+),0.95,ND
+CAR,CAR 10:1,,CAR 10:1,Carnitines [CAR],ESI(+),0.9,ND
+CAR,CAR 11:0,,CAR 11:0,Carnitines [CAR],ESI(+),0.983,ND
+CAR,CAR 11:1,,CAR 11:1,Carnitines [CAR],ESI(+),0.95,ND
+CAR,CAR 12:0,,CAR 12:0,Carnitines [CAR],ESI(+),1.067,ND
+CAR,CAR 12:1,,CAR 12:1,Carnitines [CAR],ESI(+),0.983,ND
+CAR,CAR 13:1,,CAR 13:1,Carnitines [CAR],ESI(+),0.983,ND
+CAR,CAR 14:1,,CAR 14:1,Carnitines [CAR],ESI(+),1.067,ND
+CAR,CAR 14:2,,CAR 14:2,Carnitines [CAR],ESI(+),0.983,ND
+CAR,CAR 16:0,,CAR 16:0,Carnitines [CAR],ESI(+),2.384,ND
+CAR,CAR 16:1,,CAR 16:1,Carnitines [CAR],ESI(+),1.8,ND
+CAR,CAR 18:1,,CAR 18:1,Carnitines [CAR],ESI(+),2.584,ND
+CAR,CAR 2:0,,CAR 2:0,Carnitines [CAR],ESI(+),0.733,ND
+CAR,CAR 4:0,,CAR 4:0,Carnitines [CAR],ESI(+),0.8,ND
+CAR,CAR 5:0,,CAR 5:0,Carnitines [CAR],ESI(+),0.8,ND
+CAR,CAR 6:0,,CAR 6:0,Carnitines [CAR],ESI(+),0.8,ND
+CAR,CAR 8:0,,CAR 8:0,Carnitines [CAR],ESI(+),0.85,ND
+CAR,CAR 8:1,,CAR 8:1,Carnitines [CAR],ESI(+),0.817,ND
+CAR,CAR 9:0,,CAR 9:0,Carnitines [CAR],ESI(+),0.867,ND
+CAR,CAR 9:1,,CAR 9:1,Carnitines [CAR],ESI(+),0.85,ND
+CE,CE 16:0,,CE 16:0,Cholesteryl esters [CE],ESI(+),15.837,ND
+CE,CE 16:1,,CE 16:1,Cholesteryl esters [CE],ESI(+),14.937,ND
+CE,CE 18:1,,CE 18:1,Cholesteryl esters [CE],ESI(+),15.77,ND
+CE,CE 18:2,,CE 18:2,Cholesteryl esters [CE],ESI(+),14.987,ND
+CE,CE 18:3,,CE 18:3,Cholesteryl esters [CE],ESI(+),14.42,ND
+CE,CE 20:3,,CE 20:3,Cholesteryl esters [CE],ESI(+),15.07,ND
+CE,CE 20:4,,CE 20:4,Cholesteryl esters [CE],ESI(+),14.587,ND
+CE,CE 20:5,,CE 20:5,Cholesteryl esters [CE],ESI(+),14.087,ND
+CE,CE 22:4,,CE 22:4,Cholesteryl esters [CE],ESI(+),15.137,ND
+CE,CE 22:5,,CE 22:5,Cholesteryl esters [CE],ESI(+),14.553,ND
+CE,CE 22:6,,CE 22:6,Cholesteryl esters [CE],ESI(+),14.237,ND
+Cer,Cer 34:0,,Cer 18:0;O2_16:0,Ceramides [Cer],ESI(+/–),10.119,9.924
+Cer,Cer 34:1,Cer 18:1;O2/16:0,Cer 18:1;O2/16:0,Ceramides [Cer],ESI(+/–),9.219,9.024
+Cer,Cer 34:2,Cer 18:1;O2/16:1,Cer 18:1;O2/16:1,Ceramides [Cer],ESI(+/–),7.602,7.474
+Cer,Cer 36:0,Cer 18:0;O2/18:0,Cer 18:0;O2/18:0,Ceramides [Cer],ESI(+/–),11.753,11.774
+Cer,Cer 36:1,Cer 18:1;O2/18:0,Cer 18:1;O2/18:0,Ceramides [Cer],ESI(+/–),11.503,11.407
+Cer,Cer 38:1,Cer 18:1;O2/20:0,Cer 18:1;O2/20:0,Ceramides [Cer],ESI(+/–),12.003,11.957
+Cer,Cer 38:2,Cer 18:1;O2/20:1,Cer 18:1;O2/20:1,Ceramides [Cer],ESI(+/–),11.653,11.607
+Cer,Cer 40:0,Cer 18:0;O2/22:0,Cer 18:0;O2/22:0,Ceramides [Cer],ESI(+/–),12.403,12.373
+Cer,Cer 40:1,Cer 18:1;O2/22:0,Cer 18:1;O2/22:0,Ceramides [Cer],ESI(+/–),12.257,12.286
+Cer,Cer 40:2,Cer 18:2;O2/22:0,Cer 18:2;O2/22:0,Ceramides [Cer],ESI(+/–),12.053,12.024
+Cer,Cer 40:2,,Cer 40:2;O2,Ceramides [Cer],ESI(+/–),12.003,11.974
+Cer,Cer 41:0,Cer 18:0;O2/23:0,Cer 18:0;O2/23:0,Ceramides [Cer],ESI(+/–),12.57,12.523
+Cer,Cer 41:1,Cer 18:1;O2/23:0,Cer 18:1;O2/23:0,Ceramides [Cer],ESI(+/–),12.436,12.407
+Cer,Cer 41:2,Cer 18:1;O2/23:1,Cer 18:1;O2/23:1,Ceramides [Cer],ESI(+/–),12.136,12.107
+Cer,Cer 41:2,Cer 18:2;O2/23:0,Cer 18:2;O2/23:0,Ceramides [Cer],ESI(+/–),12.186,12.157
+Cer,Cer 42:0,Cer 18:0;O2/24:0,Cer 18:0;O2/24:0,Ceramides [Cer],ESI(+/–),12.736,12.69
+Cer,Cer 42:1,Cer 18:0;O2/24:1,Cer 18:0;O2/24:1,Ceramides [Cer],ESI(+/–),12.403,12.357
+Cer,Cer 42:1,Cer 18:1;O2/24:0,Cer 18:1;O2/24:0,Ceramides [Cer],ESI(+/–),12.603,12.557
+Cer,Cer 42:2,Cer 18:1;O2/24:1,Cer 18:1;O2/24:1,Ceramides [Cer],ESI(+/–),12.269,12.257
+Cer,Cer 42:2,Cer 18:2;O2/24:0,Cer 18:2;O2/24:0,Ceramides [Cer],ESI(+/–),12.336,12.307
+Cer,Cer 43:0,Cer 18:0;O2/25:0,Cer 18:0;O2/25:0,Ceramides [Cer],ESI(+/–),12.903,12.857
+Cer,Cer 43:1,Cer 18:1;O2/25:0,Cer 18:1;O2/25:0,Ceramides [Cer],ESI(+/–),12.686,12.657
+Cer,Cer 43:1,Cer 19:1;O2/24:0,Cer 19:1;O2/24:0,Ceramides [Cer],ESI(+/–),12.753,12.724
+Cer,Cer 43:2,Cer 18:1;O2/25:1,Cer 18:1;O2/25:1,Ceramides [Cer],ESI(+/–),12.37,12.34
+Cer,Cer 44:0,Cer 20:0;O2/24:0,Cer 20:0;O2/24:0,Ceramides [Cer],ESI(+/–),13.086,13.041
+Cer,Cer 44:1,Cer 20:1;O2/24:0,Cer 20:1;O2/24:0,Ceramides [Cer],ESI(+/–),12.936,12.891
+Cer,Cer 44:1,,Cer 44:1;O2,Ceramides [Cer],ESI(+/–),12.87,12.824
+Cer,Cer 44:2,Cer 18:1;O2/26:1,Cer 18:1;O2/26:1,Ceramides [Cer],ESI(+/–),12.483,12.496
+Cer,Cer 46:0,Cer 22:0;O2/24:0,Cer 22:0;O2/24:0,Ceramides [Cer],ESI(+/–),13.47,13.407
+DG,DG 32:1,,DG 32:1,Dilglycerides [DG],ESI(+/–),11.469,11.373
+DG,DG 34:1,,DG 34:1,Dilglycerides [DG],ESI(+/–),11.969,11.94
+DG,DG 34:2,,DG 34:2,Dilglycerides [DG],ESI(+/–),11.586,11.524
+DG,DG 34:3,,DG 34:3,Dilglycerides [DG],ESI(+/–),10.169,9.99
+DG,DG 36:2,DG 0:0_18:1_18:1,DG 0:0_18:1_18:1,Dilglycerides [DG],ESI(+/–),12.003,11.973
+DG,DG 36:3,,DG 36:3,Dilglycerides [DG],ESI(+/–),11.736,11.69
+DG,DG 36:4,,DG 36:4,Dilglycerides [DG],ESI(+/–),10.869,10.64
+DG,DG 36:5,,DG 36:5,Dilglycerides [DG],ESI(+/–),9.169,9.04
+DG,DG 38:4,,DG 38:4,Dilglycerides [DG],ESI(+/–),11.853,11.807
+DG,DG 38:5,,DG 38:5,Dilglycerides [DG],ESI(+/–),11.636,11.574
+FA,FA 14:0,,FA 14:0,Fatty acids [FA],ESI(–),ND,2.708
+FA,FA 14:1,,FA 14:1,Fatty acids [FA],ESI(–),ND,2.074
+FA,FA 15:0,,FA 15:0,Fatty acids [FA],ESI(–),ND,3.158
+FA,FA 16:0,,FA 16:0,Fatty acids [FA],ESI(–),ND,3.605
+FA,FA 16:1,,FA 16:1,Fatty acids [FA],ESI(–),ND,2.908
+FA,FA 16:2,,FA 16:2,Fatty acids [FA],ESI(–),ND,2.391
+FA,FA 16:3,,FA 16:3,Fatty acids [FA],ESI(–),ND,1.974
+FA,FA 17:0,,FA 17:0,Fatty acids [FA],ESI(–),ND,3.888
+FA,FA 17:1,,FA 17:1,Fatty acids [FA],ESI(–),ND,3.341
+FA,FA 18:0,,FA 18:0,Fatty acids [FA],ESI(–),ND,4.407
+FA,FA 18:1,,FA 18:1,Fatty acids [FA],ESI(–),ND,3.772
+FA,FA 18:2,,FA 18:2,Fatty acids [FA],ESI(–),ND,3.174
+FA,FA 18:3,,FA 18:3,Fatty acids [FA],ESI(–),ND,2.658
+FA,FA 19:0,,FA 19:0,Fatty acids [FA],ESI(–),ND,4.774
+FA,FA 19:1,,FA 19:1,Fatty acids [FA],ESI(–),ND,4.141
+FA,FA 20:0,,FA 20:0,Fatty acids [FA],ESI(–),ND,5.224
+FA,FA 20:1,,FA 20:1,Fatty acids [FA],ESI(–),ND,4.507
+FA,FA 20:2,,FA 20:2,Fatty acids [FA],ESI(–),ND,3.958
+FA,FA 20:3,,FA 20:3,Fatty acids [FA],ESI(–),ND,3.474
+FA,FA 20:4,,FA 20:4,Fatty acids [FA],ESI(–),ND,3.091
+FA,FA 20:5,,FA 20:5,Fatty acids [FA],ESI(–),ND,2.574
+FA,FA 22:0,,FA 22:0,Fatty acids [FA],ESI(–),ND,6.341
+FA,FA 22:1,,FA 22:1,Fatty acids [FA],ESI(–),ND,5.307
+FA,FA 22:2,,FA 22:2,Fatty acids [FA],ESI(–),ND,4.689
+FA,FA 22:3,,FA 22:3,Fatty acids [FA],ESI(–),ND,4.205
+FA,FA 22:4,,FA 22:4,Fatty acids [FA],ESI(–),ND,3.774
+FA,FA 22:5,,FA 22:5,Fatty acids [FA],ESI(–),ND,3.291
+FA,FA 22:6,,FA 22:6,Fatty acids [FA],ESI(–),ND,2.908
+FA,FA 23:0,,FA 23:0,Fatty acids [FA],ESI(–),ND,7.123
+FA,FA 24:0,,FA 24:0,Fatty acids [FA],ESI(–),ND,7.774
+FA,FA 24:1,,FA 24:1,Fatty acids [FA],ESI(–),ND,6.407
+FA,FA 26:0,,FA 26:0,Fatty acids [FA],ESI(–),ND,8.94
+HexCer,HexCer 34:1,HexCer 18:1;O2/16:0,HexCer 18:1;O2/16:0,Hexosylceramides [HexCer],ESI(+/–),7.585,7.44
+HexCer,HexCer 40:1,HexCer 18:1;O2/22:0,HexCer 18:1;O2/22:0,Hexosylceramides [HexCer],ESI(+/–),12.003,11.973
+HexCer,HexCer 41:1,HexCer 18:1;O2/23:0,HexCer 18:1;O2/23:0,Hexosylceramides [HexCer],ESI(+/–),12.136,12.107
+HexCer,HexCer 42:1,HexCer 18:1;O2/24:0,HexCer 18:1;O2/24:0,Hexosylceramides [HexCer],ESI(+/–),12.253,12.223
+HexCer,HexCer 42:2,,HexCer 42:2;O2,Hexosylceramides [HexCer],ESI(+/–),11.986,11.973
+LPC,LPC 14:0,LPC 0:0/14:0,LPC 0:0/14:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.417,1.291
+LPC,LPC 14:0,LPC 14:0/0:0,LPC 14:0/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.8,1.774
+LPC,LPC 15:0,LPC 0:0/15:0,LPC 0:0/15:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2,1.971
+LPC,LPC 15:0,LPC 15:0/0:0,LPC 15:0/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.2,2.155
+LPC,LPC 16:0,LPC 0:0/16:0,LPC 0:0/16:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.434,2.374
+LPC,LPC 16:0,LPC 16:0/0:0,LPC 16:0/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.617,2.574
+LPC,LPC 16:1,LPC 0:0/16:1,LPC 0:0/16:1,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.6,1.341
+LPC,LPC 16:1,LPC 16:1/0:0,LPC 16:1/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.967,1.941
+LPC,LPC 17:0,LPC 0:0/17:0,LPC 0:0/17:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.951,2.858
+LPC,LPC 17:0,LPC 17:0/0:0,LPC 17:0/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),3.051,3.024
+LPC,LPC 18:0,LPC 0:0/18:0,LPC 0:0/18:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),3.367,3.274
+LPC,LPC 18:0,LPC 18:0/0:0,LPC 18:0/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),3.484,3.441
+LPC,LPC 18:1,LPC 0:0/18:1,LPC 0:0/18:1,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.617,2.558
+LPC,LPC 18:1,LPC 18:1/0:0,LPC 18:1/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.8,2.758
+LPC,LPC 18:2,LPC 0:0/18:2,LPC 0:0/18:2,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.05,2.038
+LPC,LPC 18:2,LPC 18:2/0:0,LPC 18:2/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.234,2.188
+LPC,LPC 18:3,LPC 0:0/18:3,LPC 0:0/18:3,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.45,1.404
+LPC,LPC 18:3,LPC 18:3/0:0,LPC 18:3/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.8,1.755
+LPC,LPC 20:0,LPC 0:0/20:0,LPC 0:0/20:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),4.134,4.022
+LPC,LPC 20:0,LPC 20:0/0:0,LPC 20:0/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),4.251,4.205
+LPC,LPC 20:1,LPC 0:0/20:1,LPC 0:0/20:1,Monoacylglycerophosphocholines [LPC],ESI(+/–),3.517,3.474
+LPC,LPC 20:1,LPC 20:1/0:0,LPC 20:1/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),3.601,3.541
+LPC,LPC 20:2,LPC 0:0/20:2,LPC 0:0/20:2,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.901,2.808
+LPC,LPC 20:2,LPC 20:2/0:0,LPC 20:2/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),3.017,2.958
+LPC,LPC 20:3,LPC 0:0/20:3,LPC 0:0/20:3,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.35,2.305
+LPC,LPC 20:3,LPC 20:3/0:0,LPC 20:3/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.517,2.474
+LPC,LPC 20:4,LPC 0:0/20:4,LPC 0:0/20:4,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.067,2.055
+LPC,LPC 20:4,LPC 20:4/0:0,LPC 20:4/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.184,2.138
+LPC,LPC 20:5,LPC 0:0/20:5,LPC 0:0/20:5,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.45,1.355
+LPC,LPC 20:5,LPC 20:5/0:0,LPC 20:5/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.75,1.705
+LPC,LPC 22:4,LPC 0:0/22:4,LPC 0:0/22:4,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.667,2.608
+LPC,LPC 22:4,LPC 22:4/0:0,LPC 22:4/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.834,2.808
+LPC,LPC 22:5,LPC 0:0/22:5,LPC 0:0/22:5,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.167,2.088
+LPC,LPC 22:5,LPC 22:5/0:0,LPC 22:5/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.367,2.305
+LPC,LPC 22:6,LPC 0:0/22:6,LPC 0:0/22:6,Monoacylglycerophosphocholines [LPC],ESI(+/–),1.95,1.838
+LPC,LPC 22:6,LPC 22:6/0:0,LPC 22:6/0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),2.1,2.071
+LPC,LPC 24:0,,LPC 24:0_0:0,Monoacylglycerophosphocholines [LPC],ESI(+/–),5.935,5.889
+LPC,LPC 16:0,LPC O-0:0/16:0,LPC O-0:0/16:0,Monoalkylglycerophosphocholines [LPC O-],ESI(+/–),2.901,2.838
+LPC,LPC 16:0,LPC O-16:0/0:0,LPC O-16:0/0:0,Monoalkylglycerophosphocholines [LPC O-],ESI(+/–),3.051,3.005
+LPC,LPC 16:1,LPC O-0:0/16:1,LPC O-0:0/16:1 // LPC P-0:0/16:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),2.8,2.755
+LPC,LPC 16:0,LPC P-0:0/16:0,LPC O-0:0/16:1 // LPC P-0:0/16:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),2.8,2.755
+LPC,LPC 16:1,LPC O-16:1/0:0,LPC O-16:1/0:0 // LPC P-16:0/0:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),2.984,2.955
+LPC,LPC 16:0,LPC P-16:0/0:0,LPC O-16:1/0:0 // LPC P-16:0/0:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),2.984,2.955
+LPC,LPC 18:0,LPC O-0:0/18:0,LPC O-0:0/18:0,Monoalkylglycerophosphocholines [LPC O-],ESI(+/–),3.801,3.772
+LPC,LPC 18:0,LPC O-18:0/0:0,LPC O-18:0/0:0,Monoalkylglycerophosphocholines [LPC O-],ESI(+/–),3.884,3.855
+LPC,LPC 18:1,LPC O-0:0/18:1,LPC O-0:0/18:1 // LPC P-0:0/18:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),3.084,2.988
+LPC,LPC 18:0,LPC P-0:0/18:0,LPC O-0:0/18:1 // LPC P-0:0/18:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),3.084,2.988
+LPC,LPC 18:1,LPC O-18:1/0:0,LPC O-18:1/0:0 // LPC P-18:0/0:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),3.201,3.172
+LPC,LPC 18:0,LPC P-18:0/0:0,LPC O-18:1/0:0 // LPC P-18:0/0:0,Monoalkylglycerophosphocholines // 1Z-alkenylglycerophosphocholines [LPC O/P-],ESI(+/–),3.201,3.172
+LPE,LPE 16:0,LPE 0:0/16:0,LPE 0:0/16:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.55,2.508
+LPE,LPE 16:0,LPE 16:0/0:0,LPE 16:0/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.734,2.672
+LPE,LPE 18:0,LPE 0:0/18:0,LPE 0:0/18:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),3.472,3.405
+LPE,LPE 18:0,LPE 18:0/0:0,LPE 18:0/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),3.584,3.538
+LPE,LPE 18:1,LPE 0:0/18:1,LPE 0:0/18:1,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.75,2.688
+LPE,LPE 18:1,LPE 18:1/0:0,LPE 18:1/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.901,2.872
+LPE,LPE 18:2,LPE 0:0/18:2,LPE 0:0/18:2,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.184,2.121
+LPE,LPE 18:2,LPE 18:2/0:0,LPE 18:2/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.334,2.305
+LPE,LPE 20:4,LPE 0:0/20:4,LPE 0:0/20:4,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.1,1.658
+LPE,LPE 20:4,LPE 20:4/0:0,LPE 20:4/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.284,2.25
+LPE,LPE 22:5,LPE 22:5/0:0,LPE 22:5/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+),2.467,2.405
+LPE,LPE 22:6,LPE 0:0/22:6,LPE 0:0/22:6,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),1.984,1.624
+LPE,LPE 22:6,LPE 22:6/0:0,LPE 22:6/0:0,Monoacylglycerophosphoethanolamines [LPE],ESI(+/–),2.2,2.141
+LPE,LPE 16:1,LPE O-0:0/16:1,LPE O-0:0/16:1 // LPE P-0:0/16:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),2.951,2.922
+LPE,LPE 16:0,LPE P-0:0/16:0,LPE O-0:0/16:1 // LPE P-0:0/16:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),2.951,2.922
+LPE,LPE 16:1,LPE O-16:1/0:0,LPE O-16:1/0:0 // LPE P-16:0/0:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.117,3.088
+LPE,LPE 16:0,LPE P-16:0/0:0,LPE O-16:1/0:0 // LPE P-16:0/0:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.117,3.088
+LPE,LPE 18:1,LPE O-0:0/18:1,LPE O-0:0/18:1 // LPE P-0:0/18:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.884,3.822
+LPE,LPE 18:0,LPE P-0:0/18:0,LPE O-0:0/18:1 // LPE P-0:0/18:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.884,3.822
+LPE,LPE 18:1,LPE O-18:1/0:0,LPE O-18:1/0:0 // LPE P-18:0/0:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.934,3.905
+LPE,LPE 18:0,LPE P-18:0/0:0,LPE O-18:1/0:0 // LPE P-18:0/0:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.934,3.905
+LPE,LPE 18:2,LPE O-18:2/0:0,LPE O-18:2/0:0 // LPE P-18:1/0:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.251,3.238
+LPE,LPE 18:1,LPE P-18:1/0:0,LPE O-18:2/0:0 // LPE P-18:1/0:0,Monoalkylglycerophosphoethanolamines // 1Z-alkenylglycerophosphoethanolamines [LPE O/P-],ESI(+/–),3.251,3.238
+LPI,LPI 16:0,LPI 0:0/16:0,LPI 0:0/16:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,1.855
+LPI,LPI 16:0,LPI 16:0/0:0,LPI 16:0/0:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,2.038
+LPI,LPI 18:0,LPI 0:0/18:0,LPI 0:0/18:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,2.661
+LPI,LPI 18:0,LPI 18:0/0:0,LPI 18:0/0:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,2.841
+LPI,LPI 18:1,LPI 0:0/18:1,LPI 0:0/18:1,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,2.098
+LPI,LPI 18:1,LPI 18:1/0:0,LPI 18:1/0:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,2.208
+LPI,LPI 18:2,LPI 0:0/18:2,LPI 0:0/18:2,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,1.61
+LPI,LPI 18:2,LPI 18:2/0:0,LPI 18:2/0:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,1.71
+LPI,LPI 20:4,LPI 0:0/20:4,LPI 0:0/20:4,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,1.571
+LPI,LPI 20:4,LPI 20:4/0:0,LPI 20:4/0:0,Monoacylglycerophosphoinositoles [LPI],ESI(–),ND,1.641
+PC,PC 26:0,,PC 26:0,Diacylglycerophosphocholines [PC],ESI(+),5.084,ND
+PC,PC 28:0,,PC 28:0,Diacylglycerophosphocholines [PC],ESI(+/–),6.018,5.924
+PC,PC 29:0,,PC 29:0,Diacylglycerophosphocholines [PC],ESI(+),6.601,ND
+PC,PC 30:0,PC 16:0/14:0,PC 16:0/14:0,Diacylglycerophosphocholines [PC],ESI(+/–),7.318,7.19
+PC,PC 30:1,,PC 30:1,Diacylglycerophosphocholines [PC],ESI(+/–),6.201,6.107
+PC,PC 31:0,,PC 31:0,Diacylglycerophosphocholines [PC],ESI(+/–),8.202,8.056
+PC,PC 31:1,,PC 31:1,Diacylglycerophosphocholines [PC],ESI(+/–),6.835,6.741
+PC,PC 32:0,PC 16:0/16:0,PC 16:0/16:0,Diacylglycerophosphocholines [PC],ESI(+/–),9.235,9.024
+PC,PC 32:1,,PC 16:0_16:1,Diacylglycerophosphocholines [PC],ESI(+/–),7.585,7.457
+PC,PC 32:2,,PC 14:0_18:2,Diacylglycerophosphocholines [PC],ESI(+/–),6.518,6.407
+PC,PC 34:0,PC 18:0/16:0,PC 18:0/16:0,Diacylglycerophosphocholines [PC],ESI(+/–),11.469,11.39
+PC,PC 34:1,PC 16:0/18:1,PC 16:0/18:1,Diacylglycerophosphocholines [PC],ESI(+/–),9.535,9.34
+PC,PC 34:2,PC 16:0/18:2,PC 16:0/18:2,Diacylglycerophosphocholines [PC],ESI(+/–),8.035,7.906
+PC,PC 34:3,PC 16:0/18:3,PC 16:0/18:3,Diacylglycerophosphocholines [PC],ESI(+/–),7.002,6.607
+PC,PC 34:3,,PC 16:1_18:2,Diacylglycerophosphocholines [PC],ESI(+/–),6.718,6.639
+PC,PC 34:3,PC 18:0/16:3,PC 18:0/16:3,Diacylglycerophosphocholines [PC],ESI(+/–),7.185,7.057
+PC,PC 34:4,,PC 14:0_20:4,Diacylglycerophosphocholines [PC],ESI(+/–),6.368,6.257
+PC,PC 35:3,,PC 35:3,Diacylglycerophosphocholines [PC],ESI(+/–),7.418,7.306
+PC,PC 36:0,PC 18:0/18:0,PC 18:0/18:0,Diacylglycerophosphocholines [PC],ESI(+/–),11.953,11.924
+PC,PC 36:1,,PC 18:0_18:1,Diacylglycerophosphocholines [PC],ESI(+/–),11.586,11.507
+PC,PC 36:2,PC 16:0/20:2,PC 16:0/20:2,Diacylglycerophosphocholines [PC],ESI(+/–),10.252,10.073
+PC,PC 36:2,PC 18:0/18:2,PC 18:0/18:2,Diacylglycerophosphocholines [PC],ESI(+/–),10.252,10.007
+PC,PC 36:2,PC 18:1/18:1,PC 18:1/18:1,Diacylglycerophosphocholines [PC],ESI(+/–),9.869,9.607
+PC,PC 36:3,,PC 16:0_20:3,Diacylglycerophosphocholines [PC],ESI(+/–),8.585,8.407
+PC,PC 36:3,PC 18:1/18:2,PC 18:1/18:2,Diacylglycerophosphocholines [PC],ESI(+/–),8.285,8.107
+PC,PC 36:4,PC 16:0/20:4,PC 16:0/20:4,Diacylglycerophosphocholines [PC],ESI(+/–),7.818,7.689
+PC,PC 36:4,PC 18:2/18:2,PC 18:2/18:2,Diacylglycerophosphocholines [PC],ESI(+/–),7.068,6.957
+PC,PC 36:4,,PC 36:4,Diacylglycerophosphocholines [PC],ESI(+/–),7.252,7.056
+PC,PC 36:5,PC 16:0/20:5,PC 16:0/20:5,Diacylglycerophosphocholines [PC],ESI(+/–),6.851,6.757
+PC,PC 36:5,PC 16:1/20:4,PC 16:1/20:4,Diacylglycerophosphocholines [PC],ESI(+/–),6.551,6.457
+PC,PC 36:5,PC 18:2/18:3,PC 18:2/18:3,Diacylglycerophosphocholines [PC],ESI(+/–),6.251,6.141
+PC,PC 36:6,,PC 14:0_22:6,Diacylglycerophosphocholines [PC],ESI(+/–),6.135,6.056
+PC,PC 37:1,,PC 19:0_18:1,Diacylglycerophosphocholines [PC],ESI(+/–),11.819,11.757
+PC,PC 37:2,,PC 37:2,Diacylglycerophosphocholines [PC],ESI(+/–),11.119,10.92
+PC,PC 37:3,,PC 37:3,Diacylglycerophosphocholines [PC],ESI(+/–),9.319,9.106
+PC,PC 37:6,,PC 37:6,Diacylglycerophosphocholines [PC],ESI(+/–),6.751,6.673
+PC,PC 38:1,PC 18:0/20:1,PC 18:0/20:1,Diacylglycerophosphocholines [PC],ESI(+/–),11.969,11.923
+PC,PC 38:2,PC 18:1/20:1,PC 18:1/20:1,Diacylglycerophosphocholines [PC],ESI(+/–),11.686,11.64
+PC,PC 38:3,,PC 18:0_20:3,Diacylglycerophosphocholines [PC],ESI(+/–),11.053,10.773
+PC,PC 38:4,PC 16:0/22:4,PC 16:0/22:4,Diacylglycerophosphocholines [PC],ESI(+/–),9.285,9.09
+PC,PC 38:4,PC 18:0/20:4,PC 18:0/20:4,Diacylglycerophosphocholines [PC],ESI(+/–),9.919,8.674
+PC,PC 38:4,PC 18:1/20:3,PC 18:1/20:3,Diacylglycerophosphocholines [PC],ESI(+/–),8.869,8.457
+PC,PC 38:4,,PC 38:4,Diacylglycerophosphocholines [PC],ESI(+/–),9.102,8.723
+PC,PC 38:5,PC 18:0/20:5,PC 18:0/20:5,Diacylglycerophosphocholines [PC],ESI(+/–),8.585,8.374
+PC,PC 38:5,,PC 18:1_20:4,Diacylglycerophosphocholines [PC],ESI(+/–),8.252,8.123
+PC,PC 38:6,PC 16:0/22:6,PC 16:0/22:6,Diacylglycerophosphocholines [PC],ESI(+/–),7.468,7.34
+PC,PC 38:6,PC 18:2/20:4,PC 18:2/20:4,Diacylglycerophosphocholines [PC],ESI(+/–),6.885,6.774
+PC,PC 38:6,,PC 38:6,Diacylglycerophosphocholines [PC],ESI(+/–),7.035,6.906
+PC,PC 38:7,,PC 16:1_22:6,Diacylglycerophosphocholines [PC],ESI(+/–),6.318,6.274
+PC,PC 39:4,,PC 39:4,Diacylglycerophosphocholines [PC],ESI(+/–),10.569,10.373
+PC,PC 39:5,,PC 39:5,Diacylglycerophosphocholines [PC],ESI(+/–),8.652,8.6
+PC,PC 39:6,,PC 39:6,Diacylglycerophosphocholines [PC],ESI(+/–),8.07,7.939
+PC,PC 40:2,,PC 20:0_20:2,Diacylglycerophosphocholines [PC],ESI(+/–),12.053,11.969
+PC,PC 40:3,,PC 40:3,Diacylglycerophosphocholines [PC],ESI(+/–),11.773,11.707
+PC,PC 40:4,PC 18:0/22:4,PC 18:0/22:4,Diacylglycerophosphocholines [PC],ESI(+/–),11.486,11.407
+PC,PC 40:4,,PC 40:4,Diacylglycerophosphocholines [PC],ESI(+/–),11.669,11.623
+PC,PC 40:5,PC 18:0/22:5,PC 18:0/22:5,Diacylglycerophosphocholines [PC],ESI(+/–),10.186,9.94
+PC,PC 40:5,,PC 40:5,Diacylglycerophosphocholines [PC],ESI(+/–),9.886,9.74
+PC,PC 40:6,PC 18:0/22:6,PC 18:0/22:6,Diacylglycerophosphocholines [PC],ESI(+/–),9.435,9.224
+PC,PC 40:6,,PC 18:1_22:5,Diacylglycerophosphocholines [PC],ESI(+/–),8.235,8.057
+PC,PC 40:7,PC 18:1/22:6,PC 18:1/22:6,Diacylglycerophosphocholines [PC],ESI(+/–),7.702,7.557
+PC,PC 40:7,PC 20:3/20:4,PC 20:3/20:4,Diacylglycerophosphocholines [PC],ESI(+/–),7.418,7.34
+PC,PC 40:7,,PC 40:7,Diacylglycerophosphocholines [PC],ESI(+/–),7.285,7.189
+PC,PC 40:8,PC 20:4/20:4,PC 20:4/20:4,Diacylglycerophosphocholines [PC],ESI(+/–),6.651,6.557
+PC,PC 42:10,,PC 42:10,Diacylglycerophosphocholines [PC],ESI(+/–),6.418,6.307
+PC,PC 42:4,,PC 42:4,Diacylglycerophosphocholines [PC],ESI(+/–),12.003,11.974
+PC,PC 42:5,,PC 42:5,Diacylglycerophosphocholines [PC],ESI(+/–),11.619,11.573
+PC,PC 42:8,,PC 42:8,Diacylglycerophosphocholines [PC],ESI(+),7.457,ND
+PC,PC O-30:0,,PC O-30:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines [PC O-],ESI(+/–),8.469,8.306
+PC,PC O-30:1,,PC O-30:1 // PC P-30:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),8.202,ND
+PC,PC P-30:0,,PC O-30:1 // PC P-30:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),8.202,ND
+PC,PC O-32:0,PC O-16:0/16:0,PC O-16:0/16:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines [PC O-],ESI(+/–),10.853,10.623
+PC,PC O-32:1,,PC O-32:1 // PC P-32:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.785,8.606
+PC,PC P-32:0,,PC O-32:1 // PC P-32:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.785,8.606
+PC,PC O-34:0,,PC O-34:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines [PC O-],ESI(+/–),11.853,11.824
+PC,PC O-34:1,,PC O-34:1 // PC P-34:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.153,10.974
+PC,PC P-34:0,,PC O-34:1 // PC P-34:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.153,10.974
+PC,PC O-34:2,PC O-16:1/18:1,PC O-16:1/18:1 // PC P-16:0/18:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.819,10.623
+PC,PC P-34:1,PC P-16:0/18:1,PC O-16:1/18:1 // PC P-16:0/18:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.819,10.623
+PC,PC O-34:2,,PC O-34:2 // PC P-34:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.335,9.14
+PC,PC P-34:1,,PC O-34:2 // PC P-34:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.335,9.14
+PC,PC O-34:3,PC O-16:1/18:2,PC O-16:1/18:2 // PC P-16:0/18:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.002,8.826
+PC,PC P-34:2,PC P-16:0/18:2,PC O-16:1/18:2 // PC P-16:0/18:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.002,8.826
+PC,PC O-35:3,,PC O-35:3 // PC P-35:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),10.219,ND
+PC,PC P-35:2,,PC O-35:3 // PC P-35:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),10.219,ND
+PC,PC O-35:5,,PC O-35:5 // PC P-35:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),7.168,ND
+PC,PC P-35:4,,PC O-35:5 // PC P-35:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),7.168,ND
+PC,PC O-36:1,,PC O-36:1 // PC P-36:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.886,11.857
+PC,PC P-36:0,,PC O-36:1 // PC P-36:0,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.886,11.857
+PC,PC O-36:2,,PC O-18:0_18:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.519,11.457
+PC,PC O-36:2,PC O-18:1/18:1,PC O-18:1/18:1 // PC P-18:0/18:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.353,11.24
+PC,PC P-36:1,PC P-18:0/18:1,PC O-18:1/18:1 // PC P-18:0/18:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.353,11.24
+PC,PC P-36:1,,PC O-36:2 // PC P-36:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.836,11.79
+PC,PC O-36:3,PC O-18:1/18:2,PC O-18:1/18:2 // PC P-18:0/18:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.585,9.44
+PC,PC P-36:2,PC P-18:0/18:2,PC O-18:1/18:2 // PC P-18:0/18:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.585,9.44
+PC,PC O-36:3,,PC O-36:3 // PC P-36:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.032,9.857
+PC,PC P-36:2,,PC O-36:3 // PC P-36:2,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.032,9.857
+PC,PC O-36:4,,PC O-16:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines [PC O-],ESI(+/–),9.052,8.89
+PC,PC P-36:3,,PC O-36:4 // PC P-36:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.635,9.457
+PC,PC O-36:5,PC O-16:1/20:4,PC O-16:1/20:4 // PC P-16:0/20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.685,8.54
+PC,PC P-36:4,PC P-16:0/20:4,PC O-16:1/20:4 // PC P-16:0/20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.685,8.54
+PC,PC O-36:5,,PC O-36:5 // PC P-36:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),7.835,7.689
+PC,PC P-36:4,,PC O-36:5 // PC P-36:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),7.835,7.689
+PC,PC O-36:6,,PC O-36:6 // PC P-36:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),7.502,ND
+PC,PC P-36:5,,PC O-36:6 // PC P-36:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),7.502,ND
+PC,PC O-37:4,,PC O-37:4 // PC P-37:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.252,9.99
+PC,PC P-37:3,,PC O-37:4 // PC P-37:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.252,9.99
+PC,PC O-37:5,,PC O-37:5 // PC P-37:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.435,9.24
+PC,PC P-37:4,,PC O-37:5 // PC P-37:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.435,9.24
+PC,PC O-38:3,,PC O-18:0_20:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines [PC O-],ESI(+/–),11.703,11.657
+PC,PC O-38:4,PC O-18:0/20:4,PC O-18:0/20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines [PC O-],ESI(+/–),11.403,11.307
+PC,PC O-38:4,,PC O-38:4 // PC P-38:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.302,10.14
+PC,PC P-38:3,,PC O-38:4 // PC P-38:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),10.302,10.14
+PC,PC O-38:5,PC O-18:1/20:4,PC O-18:1/20:4 // PC P-18:0/20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.269,9.123
+PC,PC P-38:4,PC P-18:0/20:4,PC O-18:1/20:4 // PC P-18:0/20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.269,9.123
+PC,PC O-38:5,,PC O-38:5 // PC P-38:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.569,9.423
+PC,PC P-38:4,,PC O-38:5 // PC P-38:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.569,9.423
+PC,PC O-38:6,,PC O-16:1_22:5 // PC P-16:0_22:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.935,8.773
+PC,PC P-38:5,,PC O-16:1_22:5 // PC P-16:0_22:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.935,8.773
+PC,PC O-38:8,,PC O-38:8 // PC P-38:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.685,8.423
+PC,PC P-38:7,,PC O-38:8 // PC P-38:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.685,8.423
+PC,PC O-39:8,,PC O-39:8 // PC P-39:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.919,11.907
+PC,PC P-39:7,,PC O-39:8 // PC P-39:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.919,11.907
+PC,PC O-40:4,,PC O-20:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.919,11.89
+PC,PC O-40:5,,PC O-20:1_20:4 // PC P-20:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.469,11.374
+PC,PC P-40:4,,PC O-20:1_20:4 // PC P-20:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.469,11.374
+PC,PC O-40:6,,PC O-40:6 // PC P-40:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.74,9.54
+PC,PC P-40:5,,PC O-40:6 // PC P-40:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.74,9.54
+PC,PC O-40:7,,PC O-40:7 // PC P-40:6,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.802,8.656
+PC,PC P-40:6,,PC O-40:7 // PC P-40:6,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),8.802,8.656
+PC,PC O-40:8,,PC O-40:8 // PC P-40:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.269,9.04
+PC,PC P-40:7,,PC O-40:8 // PC P-40:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),9.269,9.04
+PC,PC O-42:4,,PC O-22:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.169,12.157
+PC,PC O-42:5,,PC O-22:1_20:4 // PC P-22:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.919,11.907
+PC,PC P-42:4,,PC O-22:1_20:4 // PC P-22:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.919,11.907
+PC,PC O-42:6,,PC O-22:2_20:4 // PC P-22:1_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.869,11.84
+PC,PC P-42:5,,PC O-22:2_20:4 // PC P-22:1_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.869,11.84
+PC,PC O-42:7,,PC O-42:7 // PC P-42:6,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),11.919,ND
+PC,PC P-42:6,,PC O-42:7 // PC P-42:6,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),11.919,ND
+PC,PC O-42:8,,PC O-42:8 // PC P-42:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.453,11.39
+PC,PC P-42:7,,PC O-42:8 // PC P-42:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.453,11.39
+PC,PC O-43:2,,PC O-43:2 // PC P-43:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),12.253,ND
+PC,PC P-43:1,,PC O-43:2 // PC P-43:1,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),12.253,ND
+PC,PC O-44:4,,PC O-44:4 // PC P-44:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.436,12.407
+PC,PC P-44:3,,PC O-44:4 // PC P-44:3,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.436,12.407
+PC,PC O-44:5,,PC O-24:1_20:4 // PC P-24:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.169,12.14
+PC,PC P-44:4,,PC O-24:1_20:4 // PC P-24:0_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.169,12.14
+PC,PC O-44:6,,PC O-24:2_20:4 // PC P-24:1_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.969,11.94
+PC,PC P-44:5,,PC O-24:2_20:4 // PC P-24:1_20:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.969,11.94
+PC,PC O-46:5,,PC O-46:5 // PC P-46:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.42,12.34
+PC,PC P-46:4,,PC O-46:5 // PC P-46:4,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),12.42,12.34
+PC,PC O-46:6,,PC O-46:6 // PC P-46:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),12.186,12.14
+PC,PC P-46:5,,PC O-46:6 // PC P-46:5,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),12.186,12.14
+PC,PC O-46:7,,PC O-46:7 // PC P-46:6,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),12.103,12.074
+PC,PC P-46:6,,PC O-46:7 // PC P-46:6,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+),12.103,12.074
+PC,PC O-46:8,,PC O-46:8 // PC P-46:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.903,11.874
+PC,PC P-46:7,,PC O-46:8 // PC P-46:7,1-Alkyl-2-acyl-glycerophosphocholines // 1-Acyl-2-alkylglycerophosphocholines // 1-(1Z-alkenyl)-2-acylglycerophosphocholines [PC O/P-],ESI(+/–),11.903,11.874
+PE,PE 34:1,PE 16:0/18:1,PE 16:0/18:1,Diacylglycerophosphoethanolamines [PE],ESI(+/–),10.019,9.824
+PE,PE 34:2,PE 16:0/18:2,PE 16:0/18:2,Diacylglycerophosphoethanolamines [PE],ESI(+/–),8.402,8.224
+PE,PE 36:1,PE 18:0/18:1,PE 18:0/18:1,Diacylglycerophosphoethanolamines [PE],ESI(+/–),11.703,11.64
+PE,PE 36:2,PE 18:0/18:2,PE 18:0/18:2,Diacylglycerophosphoethanolamines [PE],ESI(+/–),10.769,10.557
+PE,PE 36:2,,PE 36:2,Diacylglycerophosphoethanolamines [PE],ESI(+/–),10.369,10.14
+PE,PE 36:3,PE 18:1/18:2,PE 18:1/18:2,Diacylglycerophosphoethanolamines [PE],ESI(+/–),8.652,8.507
+PE,PE 36:4,PE 16:0/20:4,PE 16:0/20:4,Diacylglycerophosphoethanolamines [PE],ESI(+/–),8.152,8.024
+PE,PE 36:5,,PE 36:5,Diacylglycerophosphoethanolamines [PE],ESI(+/–),7.135,7.024
+PE,PE 38:4,PE 18:0/20:4,PE 18:0/20:4,Diacylglycerophosphoethanolamines [PE],ESI(+/–),10.436,10.223
+PE,PE 38:5,PE 18:1/20:4,PE 18:1/20:4,Diacylglycerophosphoethanolamines [PE],ESI(+/–),8.385,8.24
+PE,PE 38:6,PE 16:0/22:6,PE 16:0/22:6,Diacylglycerophosphoethanolamines [PE],ESI(+/–),7.802,7.657
+PE,PE 40:4,PE 18:0/22:4,PE 18:0/22:4,Diacylglycerophosphoethanolamines [PE],ESI(+/–),11.603,11.574
+PE,PE 40:5,,PE 40:5,Diacylglycerophosphoethanolamines [PE],ESI(+/–),10.669,10.499
+PE,PE 40:6,PE 18:0/22:6,PE 18:0/22:6,Diacylglycerophosphoethanolamines [PE],ESI(+/–),9.902,9.723
+PE,PE 40:9,,PE 40:9,Diacylglycerophosphoethanolamines [PE],ESI(+/–),7.802,7.685
+PE,PE O-34:3,,PE O-16:1_18:2 // PE P-16:0_18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.485,9.34
+PE,PE P-34:2,,PE O-16:1_18:2 // PE P-16:0_18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.485,9.34
+PE,PE O-36:2,PE O-18:1/18:1,PE O-18:1/18:1 // PE P-18:0/18:1,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.903,11.874
+PE,PE P-36:1,PE P-18:0/18:1,PE O-18:1/18:1 // PE P-18:0/18:1,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.903,11.874
+PE,PE O-36:3,PE O-18:1/18:2,PE O-18:1/18:2 // PE P-18:0/18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.569,11.507
+PE,PE P-36:2,PE P-18:0/18:2,PE O-18:1/18:2 // PE P-18:0/18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.569,11.507
+PE,PE O-36:4,PE O-18:2/18:2,PE O-18:2/18:2 // PE P-18:1/18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.802,9.64
+PE,PE P-36:3,PE P-18:1/18:2,PE O-18:2/18:2 // PE P-18:1/18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.802,9.64
+PE,PE O-36:4,,PE O-36:4 // PE P-36:3,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.569,9.373
+PE,PE P-36:3,,PE O-36:4 // PE P-36:3,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.569,9.373
+PE,PE O-36:5,PE O-16:1/20:4,PE O-16:1/20:4 // PE P-16:0/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.169,9.04
+PE,PE P-36:4,PE P-16:0/20:4,PE O-16:1/20:4 // PE P-16:0/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.169,9.04
+PE,PE O-36:6,PE O-16:1/20:5,PE O-16:1/20:5 // PE P-16:0/20:5 ,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),7.918,7.806
+PE,PE P-36:5,PE P-16:0/20:5,PE O-16:1/20:5 // PE P-16:0/20:5 ,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),7.918,7.806
+PE,PE O-38:3,,PE O-20:1_18:2 // PE P-20:0_18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.969,11.957
+PE,PE P-38:2,,PE O-20:1_18:2 // PE P-20:0_18:2,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.969,11.957
+PE,PE O-38:4,,PE O-18:1_20:3 // PE P-18:0_20:3,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.719,11.69
+PE,PE P-38:3,,PE O-18:1_20:3 // PE P-18:0_20:3,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.719,11.69
+PE,PE O-38:5,PE O-18:1/20:4,PE O-18:1/20:4 // PE P-18:0/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.453,11.374
+PE,PE P-38:4,PE P-18:0/20:4,PE O-18:1/20:4 // PE P-18:0/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.453,11.374
+PE,PE O-38:5,,PE O-38:5 // PE P-38:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.802,9.64
+PE,PE P-38:4,,PE O-38:5 // PE P-38:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.802,9.64
+PE,PE O-38:6,PE O-18:2/20:4,PE O-18:2/20:4 // PE P-18:1/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.435,9.273
+PE,PE P-38:5,PE P-18:1/20:4,PE O-18:2/20:4 // PE P-18:1/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.435,9.273
+PE,PE O-38:6,,PE O-38:6 // PE P-38:5,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.069,8.94
+PE,PE P-38:5,,PE O-38:6 // PE P-38:5,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.069,8.94
+PE,PE O-38:7,PE O-16:1/22:6,PE O-16:1/22:6 // PE P-16:0/22:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),8.719,8.573
+PE,PE P-38:6,PE P-16:0/22:6,PE O-16:1/22:6 // PE P-16:0/22:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),8.719,8.573
+PE,PE O-40:5,PE O-20:1/20:4,PE O-20:1/20:4 // PE P-20:0/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.919,11.907
+PE,PE P-40:4,PE P-20:0/20:4,PE O-20:1/20:4 // PE P-20:0/20:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.919,11.907
+PE,PE O-40:5,,PE O-40:5 // PE P-40:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.836,11.824
+PE,PE P-40:4,,PE O-40:5 // PE P-40:4,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.836,11.824
+PE,PE O-40:6,PE O-18:1/22:5,PE O-18:1/22:5 // PE P-18:0/22:5,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.519,11.457
+PE,PE P-40:5,PE P-18:0/22:5,PE O-18:1/22:5 // PE P-18:0/22:5,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.519,11.457
+PE,PE O-40:7,PE O-18:1/22:6,PE O-18:1/22:6 // PE P-18:0/22:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.169,11.024
+PE,PE P-40:6,PE P-18:0/22:6,PE O-18:1/22:6 // PE P-18:0/22:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.169,11.024
+PE,PE O-40:8,PE O-18:2/22:6,PE O-18:2/22:6 // PE P-18:1/22:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.002,8.84
+PE,PE P-40:7,PE P-18:1/22:6,PE O-18:2/22:6 // PE P-18:1/22:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),9.002,8.84
+PE,PE O-42:6,,PE O-42:6 // PE P-42:5,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.936,11.924
+PE,PE P-42:5,,PE O-42:6 // PE P-42:5,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.936,11.924
+PE,PE O-42:7,,PE O-42:7 // PE P-42:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.853,11.824
+PE,PE P-42:6,,PE O-42:7 // PE P-42:6,1-Alkyl-2-acyl-glycerophosphoethanolamines // 1-Acyl-2-alkylglycerophosphoethanolamines // 1-(1Z-alkenyl)-2-acylglycerophosphoethanolamines [PE O/P-],ESI(+/–),11.853,11.824
+PI,PI 32:0,,PI 32:0,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.901,6.856
+PI,PI 32:1,PI 16:0/16:1,PI 16:0/16:1,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.001,5.907
+PI,PI 34:1,PI 16:0/18:1,PI 16:0/18:1,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.218,7.056
+PI,PI 34:1,PI 18:1/16:0,PI 18:1/16:0,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.168,7.006
+PI,PI 34:2,PI 16:0/18:2,PI 16:0/18:2,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.301,6.157
+PI,PI 36:1,PI 18:0/18:1,PI 18:0/18:1,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),8.969,8.674
+PI,PI 36:2,PI 18:0/18:2,PI 18:0/18:2,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.635,7.456
+PI,PI 36:2,PI 18:1/18:1,PI 18:1/18:1,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.423,7.206
+PI,PI 36:3,PI 16:0/20:3,PI 16:0/20:3,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.635,6.472
+PI,PI 36:3,PI 18:1/18:2,PI 18:1/18:2,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.435,6.306
+PI,PI 36:4,PI 16:0/20:4,PI 16:0/20:4,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.168,6.041
+PI,PI 38:3,PI 18:0/20:3,PI 18:0/20:3,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),8.152,7.939
+PI,PI 38:4,PI 18:0/20:4,PI 18:0/20:4,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.452,7.29
+PI,PI 38:5,PI 18:1/20:4,PI 18:1/20:4,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.468,6.324
+PI,PI 38:5,,PI 38:5,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),6.301,6.174
+PI,PI 38:6,,PI 38:6,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),5.985,5.857
+PI,PI 40:5,PI 18:0/22:5,PI 18:0/22:5,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.618,7.424
+PI,PI 40:6,PI 18:0/22:6,PI 18:0/22:6,Diacylglycerophosphoinsoitoles [PI],ESI(+/–),7.202,7.024
+SM,SM 30:1,SM 18:1;O2/12:0,SM 18:1;O2/12:0,Sphingomyelins [SM],ESI(+/–),5.034,4.974
+SM,SM 32:0,SM 18:0;O2/14:0,SM 18:0;O2/14:0,Sphingomyelins [SM],ESI(+/–),6.618,6.324
+SM,SM 32:1,SM 18:1;O2/14:0,SM 18:1;O2/14:0,Sphingomyelins [SM],ESI(+/–),5.968,5.891
+SM,SM 32:2,SM 18:2;O2/14:0,SM 18:2;O2/14:0,Sphingomyelins [SM],ESI(+/–),5.201,5.141
+SM,SM 33:1,SM 18:1;O2/15:0,SM 18:1;O2/15:0,Sphingomyelins [SM],ESI(+/–),6.568,6.457
+SM,SM 34:0,SM 18:0;O2/16:0,SM 18:0;O2/16:0,Sphingomyelins [SM],ESI(+/–),7.968,7.79
+SM,SM 34:1,SM 18:1;O2/16:0,SM 18:1;O2/16:0,Sphingomyelins [SM],ESI(+/–),7.302,7.157
+SM,SM 34:1,,SM 34:1;O2,Sphingomyelins [SM],ESI(+),7.052,6.989
+SM,SM 34:2,SM 18:2;O2/16:0,SM 18:2;O2/16:0,Sphingomyelins [SM],ESI(+/–),6.185,6.107
+SM,SM 35:1,SM 18:1;O2/17:0,SM 18:1;O2/17:0,Sphingomyelins [SM],ESI(+/–),8.152,7.99
+SM,SM 35:1,SM 19:1;O2/16:0,SM 19:1;O2/16:0,Sphingomyelins [SM],ESI(+/–),7.802,7.69
+SM,SM 36:0,SM 18:0;O2/18:0,SM 18:0;O2/18:0,Sphingomyelins [SM],ESI(+/–),10.202,9.924
+SM,SM 36:1,SM 18:1;O2/18:0,SM 18:1;O2/18:0,Sphingomyelins [SM],ESI(+/–),9.202,8.974
+SM,SM 36:2,SM 18:1;O2/18:1,SM 18:1;O2/18:1,Sphingomyelins [SM],ESI(+/–),7.768,7.623
+SM,SM 36:2,SM 18:2;O2/18:0,SM 18:2;O2/18:0,Sphingomyelins [SM],ESI(+/–),7.618,7.489
+SM,SM 36:3,SM 18:2;O2/18:1,SM 18:2;O2/18:1,Sphingomyelins [SM],ESI(+/–),6.518,6.424
+SM,SM 36:3,,"SM 36:3,O2",Sphingomyelins [SM],ESI(+/–),6.401,6.356
+SM,SM 37:1,SM 18:1;O2/19:0,SM 18:1;O2/19:0,Sphingomyelins [SM],ESI(+/–),10.486,10.207
+SM,SM 37:1,,SM 37:1;O2,Sphingomyelins [SM],ESI(+/–),9.969,9.707
+SM,SM 38:0,SM 18:0;O2/20:0,SM 18:0;O2/20:0,Sphingomyelins [SM],ESI(+/–),11.753,11.69
+SM,SM 38:1,SM 18:1;O2/20:0,SM 18:1;O2/20:0,Sphingomyelins [SM],ESI(+/–),11.486,11.39
+SM,SM 38:1,,SM 38:1;O2,Sphingomyelins [SM],ESI(+/–),11.303,11.174
+SM,SM 38:2,SM 18:2;O2/20:0,SM 18:2;O2/20:0,Sphingomyelins [SM],ESI(+/–),9.652,9.474
+SM,SM 39:1,,SM 39:1;O2,Sphingomyelins [SM],ESI(+/–),11.703,11.657
+SM,SM 40:0,SM 18:0;O2/22:0,SM 18:0;O2/22:0,Sphingomyelins [SM],ESI(+/–),12.086,12.071
+SM,SM 40:1,,SM 40:1;O2,Sphingomyelins [SM],ESI(+/–),11.753,11.707
+SM,SM 40:2,SM 18:1;O2/22:1,SM 18:1;O2/22:1,Sphingomyelins [SM],ESI(+/–),11.503,11.407
+SM,SM 40:2,SM 18:2;O2/22:0,SM 18:2;O2/22:0,Sphingomyelins [SM],ESI(+/–),11.636,11.557
+SM,SM 40:3,SM 18:2;O2/22:1,SM 18:2;O2/22:1,Sphingomyelins [SM],ESI(+/–),9.869,9.624
+SM,SM 40:3,,SM 40:3;O2,Sphingomyelins [SM],ESI(+/–),10.186,9.84
+SM,SM 41:1,SM 18:1;O2/23:0,SM 18:1;O2/23:0,Sphingomyelins [SM],ESI(+/–),12.103,12.073
+SM,SM 41:1,,SM 41:1;O2,Sphingomyelins [SM],ESI(+/–),12.053,12.024
+SM,SM 41:2,SM 18:2;O2/23:0,SM 18:2;O2/23:0,Sphingomyelins [SM],ESI(+/–),11.869,11.823
+SM,SM 41:2,SM 19:1;O2/22:1,SM 19:1;O2/22:1,Sphingomyelins [SM],ESI(+/–),11.803,11.757
+SM,SM 42:1,SM 18:0;O2/24:1,SM 18:0;O2/24:1,Sphingomyelins [SM],ESI(+/–),12.069,12.057
+SM,SM 42:1,SM 18:1;O2/24:0,SM 18:1;O2/24:0,Sphingomyelins [SM],ESI(+/–),12.236,12.224
+SM,SM 42:1,,SM 42:1;O2,Sphingomyelins [SM],ESI(+/–),12.186,12.19
+SM,SM 42:2,SM 18:1;O2/24:1,SM 18:1;O2/24:1,Sphingomyelins [SM],ESI(+/–),11.969,11.94
+SM,SM 42:2,,SM 42:2;O2,Sphingomyelins [SM],ESI(+/–),12.019,11.99
+SM,SM 42:3,,SM 42:3;O2,Sphingomyelins [SM],ESI(+/–),11.636,11.59
+SM,SM 42:4,SM 18:2;O2/24:2,SM 18:2;O2/24:2,Sphingomyelins [SM],ESI(+/–),10.569,10.323
+SM,SM 42:4,,SM 42:4;O2,Sphingomyelins [SM],ESI(+/–),10.286,10.04
+SM,SM 43:1,SM 18:1;O2/25:0,SM 18:1;O2/25:0,Sphingomyelins [SM],ESI(+/–),12.34,12.29
+SM,SM 43:1,,SM 43:1;O2,Sphingomyelins [SM],ESI(+/–),12.386,12.357
+SM,SM 43:2,SM 18:2;O2/25:0,SM 18:2;O2/25:0,Sphingomyelins [SM],ESI(+/–),12.053,11.99
+SM,SM 44:1,SM 18:1;O2/26:0,SM 18:1;O2/26:0,Sphingomyelins [SM],ESI(+/–),12.536,12.49
+SM,SM 44:2,SM 18:1;O2/26:1,SM 18:1;O2/26:1,Sphingomyelins [SM],ESI(+/–),12.236,12.207
+TG,TG 24:0,TG 8:0_8:0_8:0,TG 8:0_8:0_8:0,Triglycerides [TG],ESI(+),5.268,ND
+TG,TG 26:0,TG 10:0_8:0_8:0,TG 10:0_8:0_8:0,Triglycerides [TG],ESI(+),6.268,ND
+TG,TG 36:0,,TG 36:0,Triglycerides [TG],ESI(+),12.319,ND
+TG,TG 38:0,,TG 38:0,Triglycerides [TG],ESI(+),12.62,ND
+TG,TG 38:1,,TG 38:1,Triglycerides [TG],ESI(+),12.436,ND
+TG,TG 40:0,,TG 40:0,Triglycerides [TG],ESI(+),12.936,ND
+TG,TG 40:1,,TG 40:1,Triglycerides [TG],ESI(+),12.67,ND
+TG,TG 40:2,,TG 40:2,Triglycerides [TG],ESI(+),12.436,ND
+TG,TG 42:0,,TG 42:0,Triglycerides [TG],ESI(+),13.303,ND
+TG,TG 42:1,,TG 42:1,Triglycerides [TG],ESI(+),12.953,ND
+TG,TG 42:2,,TG 42:2,Triglycerides [TG],ESI(+),12.686,ND
+TG,TG 44:0,,TG 44:0,Triglycerides [TG],ESI(+),13.72,ND
+TG,TG 44:1,,TG 44:1,Triglycerides [TG],ESI(+),13.303,ND
+TG,TG 44:2,,TG 44:2,Triglycerides [TG],ESI(+),12.989,ND
+TG,TG 44:3,,TG 44:3,Triglycerides [TG],ESI(+),12.736,ND
+TG,TG 45:1,,TG 45:1,Triglycerides [TG],ESI(+),13.503,ND
+TG,TG 46:0,,TG 46:0,Triglycerides [TG],ESI(+),14.187,ND
+TG,TG 46:1,,TG 46:1,Triglycerides [TG],ESI(+),13.703,ND
+TG,TG 46:2,,TG 46:2,Triglycerides [TG],ESI(+),13.336,ND
+TG,TG 46:3,,TG 46:3,Triglycerides [TG],ESI(+),13.003,ND
+TG,TG 46:4,,TG 46:4,Triglycerides [TG],ESI(+),12.736,ND
+TG,TG 47:0,,TG 47:0,Triglycerides [TG],ESI(+),14.387,ND
+TG,TG 47:1,,TG 47:1,Triglycerides [TG],ESI(+),13.853,ND
+TG,TG 47:2,,TG 47:2,Triglycerides [TG],ESI(+),13.52,ND
+TG,TG 48:0,TG 14:0_16:0_18:0,TG 14:0_16:0_18:0,Triglycerides [TG],ESI(+),14.787,ND
+TG,TG 48:0,,TG 48:0,Triglycerides [TG],ESI(+),14.653,ND
+TG,TG 48:1,,TG 48:1,Triglycerides [TG],ESI(+),14.187,ND
+TG,TG 48:2,,TG 48:2,Triglycerides [TG],ESI(+),13.737,ND
+TG,TG 48:3,,TG 48:3,Triglycerides [TG],ESI(+),13.336,ND
+TG,TG 48:4,,TG 48:4,Triglycerides [TG],ESI(+),13.036,ND
+TG,TG 48:5,,TG 48:5,Triglycerides [TG],ESI(+),12.786,ND
+TG,TG 49:0,,TG 49:0,Triglycerides [TG],ESI(+),14.954,ND
+TG,TG 49:1,,TG 49:1,Triglycerides [TG],ESI(+),14.353,ND
+TG,TG 49:2,,TG 49:2,Triglycerides [TG],ESI(+),13.937,ND
+TG,TG 49:3,,TG 49:3,Triglycerides [TG],ESI(+),13.536,ND
+TG,TG 50:0,,TG 50:0,Triglycerides [TG],ESI(+),15.487,ND
+TG,TG 52:1,TG 16:0_18:0_18:1,TG 16:0_18:0_18:1,Triglycerides [TG],ESI(+),14.77,ND
+TG,TG 50:2,,TG 50:2,Triglycerides [TG],ESI(+),14.187,ND
+TG,TG 50:3,,TG 50:3,Triglycerides [TG],ESI(+),13.737,ND
+TG,TG 50:4,,TG 50:4,Triglycerides [TG],ESI(+),13.386,ND
+TG,TG 50:5,,TG 50:5,Triglycerides [TG],ESI(+),13.103,ND
+TG,TG 50:6,,TG 50:6,Triglycerides [TG],ESI(+),12.92,ND
+TG,TG 51:0,,TG 51:0,Triglycerides [TG],ESI(+),15.72,ND
+TG,TG 51:1,,TG 51:1,Triglycerides [TG],ESI(+),14.954,ND
+TG,TG 51:2,,TG 51:2,Triglycerides [TG],ESI(+),14.453,ND
+TG,TG 51:3,,TG 51:3,Triglycerides [TG],ESI(+),13.97,ND
+TG,TG 51:4,,TG 51:4,Triglycerides [TG],ESI(+),13.587,ND
+TG,TG 51:5,,TG 51:5,Triglycerides [TG],ESI(+),13.236,ND
+TG,TG 52:0,,TG 52:0,Triglycerides [TG],ESI(+),16.321,ND
+TG,TG 52:1,,TG 52:1,Triglycerides [TG],ESI(+),15.454,ND
+TG,TG 52:2,TG 16:0_18:1_18:1,TG 16:0_18:1_18:1,Triglycerides [TG],ESI(+),14.762,ND
+TG,TG 52:3,TG 16:0_18:1_18:2,TG 16:0_18:1_18:2,Triglycerides [TG],ESI(+),14.237,ND
+TG,TG 52:4,TG 16:0_18:2_18:2,TG 16:0_18:2_18:2,Triglycerides [TG],ESI(+),13.787,ND
+TG,TG 52:4,,TG 52:4,Triglycerides [TG],ESI(+),14.037,ND
+TG,TG 52:5,,TG 52:5,Triglycerides [TG],ESI(+),13.39,ND
+TG,TG 52:6,,TG 52:6,Triglycerides [TG],ESI(+),13.136,ND
+TG,TG 53:1,,TG 53:1,Triglycerides [TG],ESI(+),15.687,ND
+TG,TG 53:2,,TG 53:2,Triglycerides [TG],ESI(+),14.937,ND
+TG,TG 53:3,,TG 53:3,Triglycerides [TG],ESI(+),14.403,ND
+TG,TG 53:4,,TG 53:4,Triglycerides [TG],ESI(+),13.99,ND
+TG,TG 53:5,,TG 53:5,Triglycerides [TG],ESI(+),13.603,ND
+TG,TG 54:0,,TG 54:0,Triglycerides [TG],ESI(+),17.338,ND
+TG,TG 54:1,,TG 54:1,Triglycerides [TG],ESI(+),16.271,ND
+TG,TG 54:2,,TG 54:2,Triglycerides [TG],ESI(+),15.42,ND
+TG,TG 54:3,TG 18:0_18:1_18:2,TG 18:0_18:1_18:2,Triglycerides [TG],ESI(+),14.8,ND
+TG,TG 54:3,TG 18:1/18:1/18:1,TG 18:1/18:1/18:1,Triglycerides [TG],ESI(+),14.72,ND
+TG,TG 54:4,,TG 54:4,Triglycerides [TG],ESI(+),14.22,ND
+TG,TG 54:5,,TG 54:5,Triglycerides [TG],ESI(+),13.787,ND
+TG,TG 54:6,,TG 54:6,Triglycerides [TG],ESI(+),13.436,ND
+TG,TG 54:7,,TG 54:7,Triglycerides [TG],ESI(+),13.153,ND
+TG,TG 54:8,,TG 54:8,Triglycerides [TG],ESI(+),12.92,ND
+TG,TG 55:3,,TG 55:3,Triglycerides [TG],ESI(+),15.07,ND
+TG,TG 55:6,,TG 55:6,Triglycerides [TG],ESI(+),13.787,ND
+TG,TG 56:2,,TG 56:2,Triglycerides [TG],ESI(+),16.204,ND
+TG,TG 56:3,,TG 56:3,Triglycerides [TG],ESI(+),15.404,ND
+TG,TG 56:4,,TG 56:4,Triglycerides [TG],ESI(+),14.77,ND
+TG,TG 56:5,,TG 56:5,Triglycerides [TG],ESI(+),14.403,ND
+TG,TG 56:6,,TG 56:6,Triglycerides [TG],ESI(+),13.87,ND
+TG,TG 56:7,,TG 56:7,Triglycerides [TG],ESI(+),13.62,ND
+TG,TG 56:8,,TG 56:8,Triglycerides [TG],ESI(+),13.286,ND
+TG,TG 56:9,,TG 56:9,Triglycerides [TG],ESI(+),13.036,ND
+TG,TG 58:2,,TG 58:2,Triglycerides [TG],ESI(+),17.254,ND
+TG,TG 58:3,,TG 58:3,Triglycerides [TG],ESI(+),16.171,ND
+TG,TG 58:4,,TG 58:4,Triglycerides [TG],ESI(+),15.42,ND
+TG,TG 58:5,,TG 58:5,Triglycerides [TG],ESI(+),15.004,ND
+TG,TG 58:6,,TG 58:6,Triglycerides [TG],ESI(+),14.42,ND
+TG,TG 58:7,,TG 58:7,Triglycerides [TG],ESI(+),13.953,ND
+TG,TG 58:8,,TG 58:8,Triglycerides [TG],ESI(+),13.603,ND
+TG,TG 58:9,,TG 58:9,Triglycerides [TG],ESI(+),13.286,ND

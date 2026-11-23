@@ -1,0 +1,20 @@
+VERSION: "1.1"
+WORKFLOW:
+  lipidoracle: true
+  stage2: qc-cid
+  stage3: false
+  rt_check: false
+
+PARAM:
+  ms1_tolerance: 0.01
+  ms2_tolerance: 0.02
+  ms2_mztrim: 1.0
+  ms2_noise_abs: 0.0
+  ms2_noise_prc: 0.0
+  s2_min_matched_rel: 0.01
+  s2_lo_score_cutoff: 0.10
+  s2_score_top_cutoff: 0.50
+  s2_selection: legacy
+  s2_compress_undefined_chains_to_species: true
+  S2_unresolvable_chains_to_species: false
+  s2_unresolvable_sn_to_unknown: true
