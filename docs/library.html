@@ -67,7 +67,7 @@
         <article>
 <h1>The built-in MS2 library</h1>
 
-<p>The internal MS2 library is generated dynamically for the active polarity, adducts, rarity, and oxidation limits using the selected Stage-2 simulation engine (<code>WORKFLOW.stage2</code>: <code>legacy</code> [default], <code>qc-cid</code>, or <code>qc-ead</code>; set <code>False</code> for MS1-only matching).</p>
+<p>The internal MS2 library is generated dynamically for the active polarity, adducts, rarity, and oxidation limits using the selected Stage-2 simulation engine (<code>WORKFLOW.stage2</code>: <code>qc-cid</code> [default], <code>legacy</code>, or <code>qc-ead</code>; set <code>False</code> for MS1-only matching).</p>
 
 <h2>Classes</h2>
 <table>
@@ -713,7 +713,7 @@
 
 <p>Total library size and runtime grow substantially with oxidation limits. The oxidation policy actually applied in a run is printed on the dashboard's Lipid Library page, so you can verify exactly which variants were considered.</p>
 
-<h2>Rarity</h2>
+<h2 id="rarity">Rarity</h2>
 
 <p>Not every formally valid lipid is equally likely to be real. LipidOracle assigns each library entry a <strong>rarity index</strong>, built as the sum of:</p>
 
@@ -751,19 +751,14 @@
 </thead>
 <tbody>
 <tr>
-<td>LipiDex</td>
-<td><code>WORKFLOW.lipidex</code></td>
-<td>Default <code>False</code>. Optional comparative source, fewer features.</td>
-</tr>
-<tr>
-<td>LipidBlast</td>
-<td><code>WORKFLOW.lipidblast</code></td>
-<td>Default <code>False</code>. Optional comparative source, fewer features.</td>
-</tr>
-<tr>
 <td>Your own CSV</td>
 <td><code>WORKFLOW.library_extra</code></td>
-<td>Default empty. One or more CSV files.</td>
+<td>Default empty. One or more <code>.csv</code> or <code>.csv.gz</code> files.</td>
+</tr>
+<tr>
+<td>Internal standards CSV</td>
+<td><code>WORKFLOW.is_peaks</code></td>
+<td>Default empty. Optional internal standards table (e.g. bundled <code>/data/equisplash.csv</code>, <code>/data/lightsplash.csv</code>, or <code>/data/ultimatesplash.csv</code>).</td>
 </tr>
 </tbody>
 </table>

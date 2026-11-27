@@ -3,7 +3,7 @@
 # Set LO_BIN to a local lipidoracle binary to run without Docker.
 set -euo pipefail
 cd "$(dirname "$0")"
-IMAGE="${IMAGE:-zambonilab/lipidoracle:1.2.5}"
+IMAGE="${IMAGE:-zambonilab/lipidoracle:1.2.6}"
 lo() { if [ -n "${LO_BIN:-}" ]; then "$LO_BIN" "$@"; else
   docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work "$IMAGE" "$@"; fi; }
 lo -i input/light_all.mgf -o runs/ead1_targets --polarity pos -p input/lipidoracle.yaml

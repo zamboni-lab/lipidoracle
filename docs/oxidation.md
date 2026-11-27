@@ -44,7 +44,7 @@ MS2 can confirm the lipid class and can sometimes assign chain composition or an
 
 `PARAM.s2_selection` defaults to `posterior` tool-wide (see [MS1 and MS2 matching](ms1-ms2-matching.md)); `legacy` is available, as shown above, when an absolute cutoff is wanted instead, which for oxidation work keeps `s2_lo_score_cutoff` in play.
 
-Use `rival_resolvability` to determine whether observed **exclusive** fragments actually distinguish an oxygenated chain arrangement from a surviving rival. When they do not, the configured stage-2 fallback should preserve a species-level or underscore-separated result instead of an overstated chain or *sn* claim.
+Use `s2_resolvability` to determine whether observed **exclusive** fragments actually distinguish an oxygenated chain arrangement from a surviving rival. When they do not, the configured stage-2 fallback should preserve a species-level or underscore-separated result instead of an overstated chain or *sn* claim.
 
 ## EAD1 versus EAD2
 

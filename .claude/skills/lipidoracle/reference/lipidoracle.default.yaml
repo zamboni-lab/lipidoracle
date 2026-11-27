@@ -24,17 +24,12 @@ WORKFLOW:
 
   # Stage 2 MS2 simulation engine (headgroup + acyl-chain diagnostic fragments):
   #   False          -- skip stage 2 (run stage 1 only).
-  #   True | legacy  -- empirical rule-based MS2 simulator (default).
-  #   qc-cid         -- first-principles RRKM/TS-2D QC-CID simulator.
+  #   legacy         -- empirical rule-based MS2 simulator.
+  #   True | qc-cid  -- first-principles RRKM/TS-2D QC-CID simulator (default).
   #   qc-ead         -- first-principles 10-20 eV QC-EAD stage-2 simulator.
-  # Default: legacy.
-  stage2: legacy
+  # Default: qc-cid.
+  stage2: qc-cid
 
-  # the LipiDex and LipidBlast libraries are provided for testing and comparison.
-  # many functionalities are not supported with these engines.
-  # Default: both False.
-  lipidex: False
-  lipidblast: False
 
 ## Extra reference libraries
   # Optional list of extra CSV/CSV.GZ libraries merged into library search.
@@ -117,8 +112,16 @@ PARAM:
   # Max extra side-chain oxygen considered in MS1 library generation. Default: 2.
   ms1_maxO: 2
 
+  # Taxonomic library scope: 'all' (default) or 'mammalian' (excludes plastid,
+  # algal, and fungal classes such as MGDG, DGDG, SQDG, GIPC, IPC, MIPC,
+  # MIP2C, DGTS, DGTA, DGCC, and GlcADG). Default: 'all'.
+  library_scope: 'all'
+
+  # Minimum acyl carbon count per chain in multi-chain lipids (excluding lyso
+  # 'OH' chains and ether-linked sn-2 2:0 PAF). Default: 6.
+  min_diacyl_carbon: 6
+
   # Remove deuterated compounds from libraries.
-  # This is useful with LipidBlast and LipiDex libraries.
   # Deuterated internal standards should be provided as csv in is_peaks (under WORKFLOW):
   # Built-in default: True; this file ships False.
   remove_d: False
@@ -318,13 +321,21 @@ PARAM:
   s3_min_margin: 0.0
 
   # Minimum peaks the winning candidate must have matched before its lead
-  # counts as evidence. Default: 3.
-  s3_min_matched: 3
+  # counts as evidence. Default: 2.
+  s3_min_matched: 2
 
   # Minimum peaks relative to the number of DBs the winning candidate must
   # have matched before its lead counts as evidence. For UVPD, use 1.5-2.0.
   # Default: 0.0 (disabled).
   s3_min_matched_per_db: 0.0
+
+  # EAD3: minimum matched kinetically active site fragments (cleavages within
+  # two bonds of an asserted C=C with non-zero score weight: k > 2 when
+  # unoxidized, all bonds when oxidized) whose m/z no saturated co-chain also
+  # predicts. Applies to all localized chains (including single-chain lipids);
+  # a chain whose positions fall short is not localized at idlevel 4. 0 disables.
+  # Default: 1.
+  s3_min_own_site_frags: 1
 
 ## Stage 3 -- candidate selection and idlevel-4 naming
   # Which positional isomers are reported, and how confidently idlevel 4 is
@@ -505,8 +516,8 @@ PARAM:
   # calibrated prediction uncertainty). Unprotected IDs above this are removed
   # (or down-weighted when rt_hydra_llr_weight > 0). Default: 3.0.
   rt_hydra_z_soft: 3.0
-  # Default: 0.75.
-  rt_hydra_z_soft_ms1: 0.75
+  # Default: 2.5.
+  rt_hydra_z_soft_ms1: 2.5
   # Hard rejection threshold (tiers A/B only, no MS2 chain evidence). Default: 5.0.
   rt_hydra_z_hard: 5.0
   # Within-precursor competition: drop a tier A/B candidate whose |z| exceeds
@@ -530,11 +541,6 @@ PARAM:
   # Default: 4.0.
   rt_hydra_duplicate_max_delta: 4.0
 
-## LipidBlast class exclusion
-  # Headgroup classes to discard when lipidblast=True. These classes produce frequent
-  # false positives in the LipidBlast library and should be skipped in routine runs.
-  # Default: as shown.
-  lipidblast_skip: [ 'NAGlySer', 'NAGly', 'LDGCC', 'DGCC', 'NAOrn', 'AHexCer', 'VAE', 'ADGGA' ]
 
 ## Debugging and diagnostics
   # Enable verbose diagnostic logging. Default: False.

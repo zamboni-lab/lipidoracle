@@ -7,9 +7,10 @@ Everything below lands in the folder mounted at `/output`.
 ```
 <output>/
 ├── annotation.csv        # one row per accepted annotation — the main result
+├── annotation.mztab      # the same annotations as mzTab-M
 ├── summary.csv           # run statistics, key/value
 ├── dashboard.html        # self-contained interactive report
-├── data.mgf              # copy of the input, for provenance
+├── <input>.mgf           # copy of the input (same name), for provenance
 ├── lipidoracle.yaml      # copy of the parameters actually used
 └── diag/
     ├── annotation_full.csv
@@ -17,11 +18,14 @@ Everything below lands in the folder mounted at `/output`.
     ├── annotation_stage2.csv
     ├── annotation_stage3.csv       # only when stage3 is on
     ├── annotation_stage4.csv       # only when stage3 is on
+    ├── s2_chain_resolvability.csv  # chain-arrangement audit of stage 2
     ├── s3_resolvability.csv        # only when stage3 is on
     ├── summary_by_feature.csv
     ├── input_spectra.csv
     ├── lib_stage1.csv
     ├── lib_stage2.csv
+    ├── lib_stage3.csv              # only when stage3 is on
+    ├── params.csv                  # every effective parameter, defaults included
     └── rt_*.csv
 ```
 
@@ -157,13 +161,16 @@ stay blank while the CSVs remain fully valid.
 | --- | --- |
 | `annotation_full.csv` | Every column the engine tracks: `ppm`, `dmz`, per-metric scores (`score_s2_metric`, `score_s2_modcos`), matched and missed fragment lists, `ms2_top10`, `rank`, `compressed`. Use this to explain *why* a call scored the way it did. |
 | `annotation_stage1.csv`, `annotation_stage2.csv` | Per-stage snapshots before later filtering |
-| `annotation_stage3.csv` | Retained positional candidates, up to `s3_max_output` per feature. Broader than what reaches `annotation.csv`. |
+| `annotation_stage3.csv` | Retained positional candidates, up to `s3_output_max` per feature. Broader than what reaches `annotation.csv`. |
 | `annotation_stage4.csv` | The per-feature positional consensus |
-| `s3_resolvability.csv` | Why a position was or was not called: `n_candidates`, `top_prob` (posterior mass on the winner), `cred95` (size of the 95% credible set), `db_marginals` (per-position marginals, strongest first), `margin` and `matched_n` (what the idlevel-4 gates read), and `null_rel` when `s3_null_decoys` is on. For `ozid`, resolvability is pair-specific: the winner needs more complete diagnostic pairs than its best structurally distinct rival. One row per scored feature. **Reports only — it gates nothing.** |
+| `s2_chain_resolvability.csv` | Whether observed exclusive fragments separate the stage-2 chain arrangement from its best disagreeing rival (`s2_resolvability` in the annotation tables). |
+| `s3_resolvability.csv` | Why a position was or was not called: `db_resolvable` / `ox_resolvable` (whether site fragments exclusive to the winner were observed, with the counts behind it), `n_candidates`, `top_prob` (posterior mass on the winner), `cred95` (size of the 95% credible set), `db_marginals` (per-position marginals, strongest first), `margin` and `matched_n` (what the idlevel-4 gates read), and `null_rel` when `s3_null_decoys` is on. For `ozid`, resolvability is pair-specific: the winner needs more complete diagnostic pairs than its best structurally distinct rival. One row per scored feature. **Reports only — it gates nothing.** |
 | `summary_by_feature.csv` | One row per MS1 feature, aggregating its spectra, peaks, entropy, and all competing IDs |
 | `input_spectra.csv` | Parsed spectra as the engine saw them — first stop when the MGF may be malformed |
 | `lib_stage1.csv` | Generated MS1 library: masses, adducts, chains, rarity |
 | `lib_stage2.csv` | Generated MS2 library: expected fragments with labels, weights, types |
+| `lib_stage3.csv` | Stage-3 candidate library |
+| `params.csv` | Every effective parameter as `parameter,value`, defaults included |
 | `rt_liri.csv` / `rt_hydra.csv` | Per-candidate RT model output: `rt_pred`, `sigma`, `z`, `tier`, `verdict` — shows exactly which IDs the engine rejected |
 | `rt_generic.csv` | The generic post-filter: `rt_pred`, `err`, `cutoff`, `protected`, `severe`, `verdict` |
 

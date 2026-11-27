@@ -8,7 +8,7 @@
 ## the value used if the line is removed. Where this file ships something else,
 ## that's called out explicitly.
 ## ---------------------------------------------------------------------------
-VERSION: 1.2.5
+VERSION: 1.2.6
 
 WORKFLOW:
 ## Targeted analysis (by m/z)

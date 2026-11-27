@@ -43,9 +43,9 @@ This is the stable compact export intended for downstream tables, statistics, an
 | `stage`, `idlevel` | `stage` is the pipeline stage that produced the row (1 accurate-mass/MS1, 2 chain-level MS2, 3 localization), so it is the calculation provenance. `idlevel` is the specificity the reported name claims: a name collapsed to the sum composition is `idlevel 1` even when `stage` is 2. |
 | `score_s1`, `s2_score`, `s2_score_raw`, `s3_score`, `s3_score_raw` | Stage-specific evidence values. Interpret them within their stage and engine. |
 | `s2_modcos` | Reference cosine-style MS2 value. It is not the selection score. |
-| `rival_resolvability` | Whether observed exclusive fragments separated the call from its best disagreeing rival. |
+| `s2_resolvability`, `s3_resolvability` | Whether observed exclusive fragments separated the call from its best disagreeing rival. |
 | `rt_deviation` | Final generic formula-model RT deviation, not necessarily the selected RT engine's own error. |
-| library/source metadata | Lets a result be traced to the internal, extra, LipiDex, LipidBlast, or stage-3 source. |
+| library/source metadata | Lets a result be traced to the internal library, an extra CSV library, internal standards, or stage-3 source. |
 | structural depiction fields | SMILES/CXSMILES where a valid representation can be generated. |
 
 A compact row does not include every candidate considered by the pipeline. Use the stage-specific diagnostics to investigate ambiguity, rejected alternatives, and score construction.
@@ -111,7 +111,7 @@ python -m http.server 8000
 1. **Start with run summary and library information.** Confirm input, polarity, active libraries, workflow stages, and configuration.
 2. **Filter the annotation table.** Examine ID level, class, source, score, RT deviation, and rarity before focusing on individual structures.
 3. **Open a spectrum.** Compare the observed MS2 peaks with reported/diagnostic fragments. Check precursor, adduct, and RT first.
-4. **Inspect ambiguity.** For level-2 calls, read `rival_resolvability` and, under `s2_selection: posterior`, `s2_top_prob`/`s2_n_cred`. For level-3/4 calls, inspect the positional candidates, `s3_kept`, posterior/raw score fields, and confidence tail.
+4. **Inspect ambiguity.** For level-2 calls, read `s2_resolvability` and, under `s2_selection: posterior`, `s2_top_prob`/`s2_n_cred`. For level-3/4 calls, inspect the positional candidates, `s3_kept`, posterior/raw score fields, and confidence tail.
 5. **Review RT in context.** Treat a large deviation as a question to investigate, not a substitute for fragment inspection.
 6. **Export or preserve evidence.** Keep the dashboard, compact export, diagnostics, YAML, input MGF, and any custom library version together.
 
@@ -123,7 +123,7 @@ There is no universal numerical cutoff that turns all lipid annotations into gro
 - source-library policy;
 - precursor and fragment tolerance values;
 - score rules, including stage-2 relative cutoff;
-- `rival_resolvability` policy;
+- `s2_resolvability` / `s3_resolvability` policy;
 - RT engine and rejection review policy;
 - stage-3 selection parameters and treatment of ambiguous candidates;
 - validation with standards or orthogonal methods for high-impact structural claims.

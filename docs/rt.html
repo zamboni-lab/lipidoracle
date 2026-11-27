@@ -67,11 +67,11 @@
 <h1>Retention-time checking</h1>
 <p>After MS1 and MS2 matching, the selected RT engine fits a model of expected retention time from confident annotations in this run, optionally refined by an external anchor file. It then applies its own decision layer to flag and remove implausible hits—candidates whose structure does not match their observed retention time.</p>
 <pre><code class="language-yaml">WORKFLOW:
-  rt_check: liri               # False | 'liri' (default) | 'hydra'
+  rt_check: hydra              # False | 'legacy' | 'liri' | 'hydra' (default)
   rt_ref: '/output/rt_ref.csv' # Optional external RT anchor file
 
 PARAM:
-  rt_deviation_cutoff: 0.10    # final generic-formula check; fraction or seconds
+  rt_deviation_cutoff: 0.15    # final generic-formula check; fraction or seconds
 </code></pre>
 <p>Exactly one engine runs. The value is case-insensitive, and an unrecognised string fails configuration validation rather than silently disabling the check. Every engine works without any external reference — <code>rt_ref</code> is optional, purely to sharpen the fit. <code>WORKFLOW.is_peaks</code> is a separate setting that supplies internal-standard peaks; it is not an RT-check parameter.</p>
 <h2>Pipeline order</h2>
@@ -152,7 +152,7 @@ SM,32,0,O2,61.5
 </code></pre>
 <p>External anchors are never trusted on their own time axis. They are first aligned onto this run's RT axis through a robust monotone warp, which is outlier-trimmed and leave-one-out validated. If too few pairs match, or the leave-one-out error is too high, the alignment is refused outright and the engine falls back to running anchor-free. A reference file from a different gradient will therefore not silently corrupt the fit.</p>
 <h2>The two engines</h2>
-<h3><code>LiRI</code> — Lipid Retention Index (default)</h3>
+<h3><code>LiRI</code> — Lipid Retention Index</h3>
 <p>LiRI builds a <strong>retention index</strong> — a structural score in carbon-equivalent units:</p>
 <pre><code>h = C - a_db × DB - a_o × O
 </code></pre>
@@ -192,12 +192,12 @@ SM,32,0,O2,61.5
 </table>
 <p>A hard rejection bypasses score protection. A soft rejection is forgiven for high-confidence, score-protected idlevel 2 annotations. A group with fewer than <code>rt_liri_min_group_n</code> anchors gets no prediction at all and is left untouched.</p>
 <p><strong>Tradeoff: safety vs. completeness.</strong> LiRI will never flag an implausible idlevel 1 hit in a class without local evidence (FA, CE, or any class unconfirmed by MS2 in this run). That is by design. LiRI is <strong>safe</strong>—it will not remove something wrongly for lack of evidence—but <strong>incomplete</strong>—classes without evidence pass through unfiltered no matter how far their RT deviates. This is the right default for conservative filtering. If you need to catch implausible hits in every class, see HYDRA below.</p>
-<h3><code>HYDRA</code> — HYDrophobic Retention Axis</h3>
+<h3><code>HYDRA</code> — HYDrophobic Retention Axis (default)</h3>
 <p>HYDRA takes the opposite side of the LiRI tradeoff: it keeps ONE shared monotone calibration curve, but shares information across classes at the <em>feature</em> level, not at the curve level.</p>
 <p>Each candidate is encoded as a feature vector: headgroup SMILES-fragment composition (the same fragments used to generate full structures, so PC, LPC, and SM all get an identical phosphocholine descriptor), lipid-family indicators, and chain inventory (carbon count, double bonds, oxygen, ether, lyso flags). Anchored classes learn their own offset on the shared curve. Unanchored classes get their offset predicted by ridge regression—a chemistry-informed guess rather than no prediction.</p>
 <p>HYDRA also computes a <strong>pairwise relative z-score</strong> (<code>z_rel</code>) from a constraint graph over nearby anchors: it checks whether a candidate's RT is ordered correctly relative to its neighbours, not just against the absolute curve. Tier-C candidates with class support blend 70% absolute and 30% relative z.</p>
 <p><strong>What this buys:</strong> HYDRA can flag an implausible hit in a class with zero anchors—purely from chemistry. A real <code>FA 22:1;O2</code> annotation at 114.5 s (where fatty acids of that size elute around 25 s) was caught and removed through this path. LiRI cannot do this.</p>
-<p><strong>What it costs:</strong> stricter idlevel-1 threshold (<code>rt_hydra_z_soft_ms1</code>, default 0.75) can substantially increase removals. Raise it toward <code>rt_hydra_z_soft</code> or set to <code>0</code> to disable the special idlevel-1 setting if that behavior is too aggressive.</p>
+<p><strong>What it costs:</strong> stricter idlevel-1 threshold (<code>rt_hydra_z_soft_ms1</code>, default 2.5) can substantially increase removals. Raise it toward <code>rt_hydra_z_soft</code> or set to <code>0</code> to disable the special idlevel-1 setting if that behavior is too aggressive.</p>
 <h2>The final generic formula check</h2>
 <p>After the selected RT engine has run, a final <strong>generic</strong> check is applied to remove matches that are obviously wrong. Its purpose is to catch the sporadic <code>idlevel 1</code> hits that a conservative engine such as LiRI leaves behind. The advantage of running it last is that it can be trained on high-quality anchors that the engine has already verified.</p>
 <p>The model is deliberately simple — a single formula-based regression across all classes pooled. It is implemented in <code>src/dashboard.rs::compute_rt_deviation</code> and works in four steps:</p>
@@ -287,8 +287,8 @@ SM,32,0,O2,61.5
 </tr>
 </tbody>
 </table>
-<p><strong>Default to <code>liri</code>.</strong> It matches HYDRA's removal precision (~77% vs ~74%) with a smaller, better-understood footprint and a hard safety guarantee: a class with no local evidence is never flagged. The tradeoff is that false annotations survive in classes without MS2 confirmation in this run.</p>
-<p><strong>Use <code>hydra</code> when coverage and idlevel-1 confidence matter more</strong> than conservative filtering—for example, a broad-spectrum study with many classes that rarely get MS2 confirmation, or when you want to catch implausible hits in unconfirmed classes. Review and tune <code>rt_hydra_z_soft_ms1</code> (default 0.75); it is stricter than the generic threshold and can substantially increase removals. The final generic formula check (<code>rt_deviation_cutoff</code>) always applies after HYDRA runs.</p>
+<p><strong>Choose <code>liri</code> for the most conservative filtering.</strong> It matches HYDRA's removal precision (~77% vs ~74%) with a smaller, better-understood footprint and a hard safety guarantee: a class with no local evidence is never flagged. The tradeoff is that false annotations survive in classes without MS2 confirmation in this run.</p>
+<p><strong><code>hydra</code>, the default, suits runs where coverage and idlevel-1 confidence matter more</strong> than conservative filtering—for example, a broad-spectrum study with many classes that rarely get MS2 confirmation, or when you want to catch implausible hits in unconfirmed classes. Review and tune <code>rt_hydra_z_soft_ms1</code> (default 2.5); it is stricter than the generic threshold and can substantially increase removals. The final generic formula check (<code>rt_deviation_cutoff</code>) always applies after HYDRA runs.</p>
 <p><strong>Use <code>False</code> when validating a new sample type or gradient.</strong> When you do not yet trust any RT-based judgement, it is better to see everything MS1 and MS2 produced and filter by hand than to lose candidates silently to a model trained on the assumption that this run's chromatography is well behaved. The generic formula model can still compute and display <code>rt_deviation</code> for inspection even when <code>rt_check: False</code>.</p>
 <p>Whichever engine you choose, validate any threshold change against replicate reproducibility or an <code>rt_ref</code>-graded audit, not just a single run's annotation counts.</p>
 <h2>Diagnostics and troubleshooting</h2>

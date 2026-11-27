@@ -1,8 +1,166 @@
 # What's new
 
+## v1.2.6
+
+### Ceramide EAD/CID Stage 2–3 modeling and LiRI hard-outlier enforcement
+
+- **Ceramide positive adduct priors & headgroup losses (`data/lipids_definition.json`, `data/diag_cid_hg.json`, `src/fragments.rs`)**: raised `Cer` `adducts_pos_score` for `[M-H2O+H]+` (`0.5 → 1.0`) and `[M+Na]+` (`0.5 → 0.8`) so canonical in-source dehydrated (including odd-chain `23:0`) and sodiated ceramides clear Stage 1–2 cutoffs; added canonical `Cer [M-H2O+H]+` and `Cer [M+Na]+` headgroup losses (`NL-H2O`, `NL-CH2O`, `NL-CH3OH`, `NL-H2O-CH2O`) and `NL-H2O`/`NL-2H2O` on `Cer [M+H]+`, plus EAD radical losses (`NL-CH3O_rad`, `NL-H2O-CH3O_rad`).
+- **Ceramide Stage-2 chain channels (`src/fragments.rs`)**: suppressed non-existent sodiated dehydrated LCB ions on `Cer [M+Na]+` (which previously allowed isobaric `+C2 −3H2` `[M+H]+` polyenes to outscore authentic `[M+Na]+` ceramides); corrected `Cer` sphingoid C2–C3 even-electron cleavage from `rad + H` to `rad − H` (`Sph_C2C3_even`), added `Sph_C2C3_rad-H2O` (`[M+H]+`) and `Sph_C2C3_rad-OH` (`[M+Na]+`), and added N-acyl C2–C3 β-cleavage (`Nacyl_C2C3_rad` / `Nacyl_C2C3_rad-H2O`).
+- **Ceramide Stage-3 EAD3 ladder & sphingoid Δ4 gate (`src/stage3_ead3.rs`)**: anchored `Cer [M+H]+` EAD3 chain ladders on `[M+H - H2O]+` (`parent.mz - MASS_H2O`) when water loss is observed, and allowed sphingoid `d`-series Δ4 to satisfy `db_sites_have_own_fragments` via a verified allylic `C6–C7` intensity surge or unshared `C6–C7 − H2O − H` ion without relaxing co-chain-borrowed Δ2/Δ3 rejection.
+- **LiRI hard RT rejection (`src/rt_liri.rs`)**: separated `score_protected` (`s2_score >= rt_liri_min_score_protection`) from generic `has_ms2_support` so Tier A/B low-score gross RT outliers (`|Δt| > min(0.15 × rt_span, 45 s)` and `|z| > z_hard`) are hard-rejected while preserving tight-sigma moderate shifts and score-protected calls.
+
+---
+
+## v1.2.5
+
+### BMP formula
+
+- **`src/formula.rs`**: BMP was defined with HBMP's three-chain hydrogen count (`h = 9 + 2C - 2DB`) instead of PG's (`11 + ...`), so every BMP species was 2 H (one double bond) too light. A PG spectrum could therefore be named as BMP with one double bond fewer, and outscore the correct PG (132 of the PG spectra in the NIST20 CID ground truth). BMP now has PG's formula, as a positional isomer should; a regression test pins it.
+
+---
+
+## v1.2.4
+
+### Deterministic LiRI retention-time model and a faster Stage 3
+
+- **LiRI determinism (`src/rt_liri.rs::robust_slope`)**: the ladder slopes that set the double-bond and oxygen retention coefficients sorted each ladder by value only; anchors arrive in hash-map order, so tied anchors took a run-dependent order and the slope across the next step changed from run to run. About one run in four shifted the whole predicted retention-time curve by ~7 s and reclassified a few hundred features at the RT gate (mouse liver: idlevel-1 rows 13,166 vs 13,208). Ties are now broken on retention time; repeated runs are byte-identical.
+- **Stage 3 runtime (`src/stage3_ead3.rs`)**: the chain-variant cache (~10^6 small allocations made across worker threads) was freed on the pipeline's critical path, which took ~27 s of a ~31 s Stage 3 on the AMPP plasma run and grew with the thread count. It is now left for the OS to reclaim at process exit. Output is unchanged; the 8-thread mouse-liver run drops from ~2 min to ~20 s.
+
+---
+
+## v1.2.3
+
+### Stage 2: the sn order is audited even when the chain composition is resolved
+
+- **sn-order audit (`src/stage2_chain.rs::sn_resolved`, `src/stage2.rs`)**: a `/` (sn-resolved) name is kept only when an observed fragment is exclusive to the reported order against its sn-swapped rival *and* that rival lies outside the 95% credible set; otherwise the name is reported with `_`. Until v1.2.2 the check ran only when no chain-composition rival existed, so a resolved composition kept an unaudited sn claim: on SPLASH PC 15:0/18:1 CID spectra whose two sn orders scored identically, the report read `PC 18:1/15:0`. CID sn-swaps predict the same fragment masses and are now always reported with `_`; the mass-exclusive EID sn-1 radical fragment can still settle the order.
+
+---
+
+## v1.2.2
+
+### EAD3: saturated co-chain & monoacyl own-site gate + Stage-2 missing-chain fragment fix
+
+- **Evidence audit (`src/stage3_ead3.rs`)**: saturated co-chains now carry their predicted C–C ladder (`fixed_chain_variant`), used only by the resolvability audit, so masses a saturated chain also explains are no longer *exclusive* evidence for a C=C placement. Scores, rankings, credible sets and matched counts are unchanged.
+- **Universal idlevel-4 own-site gate `PARAM.s3_min_own_site_frags` (default 1)**: every asserted C=C on every localized chain (multi-chain and single-chain/monoacyl alike) needs that many matched kinetically active site fragments (`k > 2` on unoxidized chains, all bonds when oxidized, within two bonds of the double bond) whose m/z no saturated co-chain's geometric ladder also produces; otherwise the chain's positions are withheld. Eliminates co-chain-borrowed Δ2/Δ3 calls (including those propped up by unscored `k = 1, 2` coincidences) and unsupported monoacyl Δ2/Δ3 calls, while preserving 100% of correct assertions across all ZenoTOF 8600/7600 C=C, E/Z, HETE, HEPE, and OXO standards.
+- **Stage-2 missing-chain fragment synthesis (`src/fragments.rs`)**: `FragmentDefs::chain_def` now parses valid `<c>:<db>` chains absent from `diag_cid_chains.json` (`3:2, 5:2, 7:2, 9:2, 11:2, 13:2, 27:2, 29:2, 31:2, 33:2, 35:2`, etc.) instead of silently skipping their fragments, eliminating implausible short-chain Stage-2 splits (e.g. `TG 7:2_18:1_29:2`, `TG 11:2_18:1_27:2`, `PC 11:2_24:0`).
+
+---
+
+## v1.2.1
+
+### EAD3: saturated co-chain peaks no longer count as C=C evidence
+
+- **Evidence audit (`src/stage3_ead3.rs`)**: saturated co-chains now carry their predicted C–C ladder (`fixed_chain_variant`), used only by the resolvability audit, so masses a saturated chain also explains are no longer *exclusive* evidence for a C=C placement. Scores, rankings, credible sets and matched counts are unchanged.
+- **New idlevel-4 gate `PARAM.s3_min_own_site_frags` (default 1)**: every asserted C=C needs that many matched site fragments (cleavages within two bonds) whose m/z no saturated co-chain also produces; otherwise the chain's positions are withheld. Applies only to chains with a saturated co-chain; single-chain lipids (oxylipins, LPC) are not gated. Removes most Δ2/Δ3 calls borrowed from a saturated co-chain's ladder (e.g. `PC 16:0/18:1(2)`); withholds no correct call on the ZenoTOF 8600 standards.
+
+---
+
+## v1.1.20
+
+### Default `WORKFLOW.stage2: qc-cid`, EAD3 `idlevel 4` consensus `E/Z` calling, and compute hardware logging
+
+- **Compute hardware detection & startup banner (`src/gpu.rs`, `src/main.rs`)**: `GpuContext::new` probes for available hardware GPUs (`/proc/driver/nvidia/gpus`, `nvidia-smi`, Windows display class registry, and macOS `system_profiler`, honoring `CUDA_VISIBLE_DEVICES` and `LIPIDORACLE_GPU_DEVICE`) and logs `Compute: GPU (<device>)` or `Compute: CPU (<n> cores)` directly after `Params:`.
+- **`WORKFLOW.stage2: qc-cid` default (`src/config.rs`, `data/lipidoracle.yaml`)**: `WORKFLOW.stage2` (`Stage2Selector::default()` and `stage2: true`) now defaults to `qc-cid` (`Stage2Engine::QcCid`).
+- **EAD3 `idlevel 4` consensus `E/Z` calling (`src/stage3_ead3.rs`, `src/ms3.rs`)**:
+  - Added `infer_consensus_chain_db_geometry` across `structural_level4_name_with_geom`, `aggregate_level4_name_honest`, and `aggregate_level4_name` so `idlevel = 4` chains whose double-bond positions `db_pos` are asserted retain unanimous `Z`/`E` calls across the credible set even when `-OH`/`=O` or sibling-chain positions remain unasserted.
+  - Updated `infer_chain_db_geometry` to distinguish activated (`co_bond_activated`) vs. unactivated co-chain cleavages on the methyl-side vinylic bond (`k_methyl = d + 1`) so heteroacyl saturated tails (`16:0`, `18:0`, `18:1(9)`) do not self-mask terminal PUFA `Z` calls (`18:2(9Z,12Z)`, `20:3(8Z,11,14Z)`, `20:4(5Z,8,11,14Z)`), while `co_any_collides` continues to guard single-sided `E` calls.
+- **Stage 3 log formatting & `L4 E/Z calling` statistics (`src/main.rs`)**:
+  - Indented `WARNING cap active: s3_max_candidates=...` directly under the `EAD3` column.
+  - Added `L4 E/Z calling` summary line reporting localized and `Z`/`E`-called double bonds, `idlevel-4` rows, and precursors.
+- **Toolchain (`rust-toolchain.toml`, `mk.versions`)**: updated pinned Rust toolchain to `1.100.0`.
+
+---
+
+## v1.1.19
+
+### $\text{MS}^3$ single-chain and *sn*-position resolution (`CID > CID`, `CID > UVPD`, `CID > EAD`, `CID > OzID`, `CID > OAD`, `CID > HAD`)
+
+LipidOracle (`src/ms3.rs`, `src/stage2.rs`, `src/stage3_*.rs`, `src/mgf.rs`, `src/mzml.rs`) now ingests and scores $\text{MS}^3$ spectra across both Stage 2 and Stage 3:
+
+1. **MGF and mzML $\text{MS}^3$ ingestion & parent linking (`src/ms3.rs`, `src/mgf.rs`, `src/mzml.rs`)**:
+   - Parses `MSLEVEL=3` scans, explicit transition tags (`MS1_MZ`/`PRECURSOR_MZ`, `MS2_MZ`/`MS3_MZ`/`ISOLATION_MZ`, `PARENT_SCAN`, `MS3_PARENT_UID`), Thermo filter strings (`Full ms3 <mz1>@cid... <mz2>@...`), and mzML `<precursorList>` hierarchies.
+   - Normalizes `prec_mz` to the intact $\text{MS}^1$ lipid precursor $m/z_1$, records the isolated $\text{MS}^2$ product ion $m/z_2$ (`MS3_MZ=<mz2>`), trims $\text{MS}^3$ peaks above $m/z_2 - \text{ms2\_mztrim}$, and links paired $\text{MS}^3$ scans to their parent $\text{MS}^2$ feature (`prec_uid`) while also supporting standalone $\text{MS}^3$ runs without a companion $\text{MS}^2$ scan.
+   - Identifies the isolated $\text{MS}^2$ intermediate (`match_ms2_intermediate`) and maps it to the exact retained acyl chains (`retained_positions`): single-chain ions (`[FA - H]-`, `[LPL + H]+`, `[LPL + Na]+`, `[cLPA - H]-`, `[MAG - H2O + H]+`, `[RCO]+`), two-chain DAG-like ions (`[M+NH4 - NH3 - R_kCOOH]+` / `[DAG - OH]+`, `[M+Na - R_kCOOH]+`, `[M+Na - R_kCOONa]+`, `[M+H - R_kCOOH]+`), and headgroup-loss 1,3-dioxolane ions (`[PL + Na - headgroup]+`, `[PL + H - headgroup]+`).
+2. **Stage-2 `CID > CID` (TriP-MS3) acyl-chain resolution (`src/stage2.rs`, `src/ms3.rs`)**:
+   - Implements **TriP-MS3** (Cabruja et al., *Anal. Chim. Acta* 2021, 1184:339023; PMC8502232): `simulate_ms3_cid_fragments` predicts second-generation acylium (`[RCO]+`, `[RCO - H2O]+`), monoacylglycerol (`[MAG - H2O + H]+` / `[RCO + C3H6O2]+`, `[RCO + C3H4O]+`), neutral fatty-acid/ketene loss, and `[FA - H]-` fragments exclusively from the chains retained in the isolated $\text{MS}^2$ intermediate.
+   - Transition-specific fragments (`ms3:<mz2>:<label>`) are passed into `stage2_chain::assess`, resolving individual fatty acyl chains of triacylglycerols and glycerophospholipids (`s2_resolvability = yes`).
+3. **Stage-3 `CID > UVPD`, `CID > EAD`, and `CID > OzID` single-chain localization & $\omega$-degeneracy breaking (`src/ms3.rs`)**:
+   - `resolve_stage3_ms3` runs the configured Stage-3 engine (`ead1`, `ead2`, `ead3`, `uvpd`, `uvpd2`, `ozid`, `oad`, `oad2`, `had`, `pb`, `epox`) on a single-chain proxy for each isolated chain (`localize_single_chain_on_spectrum`) and subtracts matched single-chain neutral losses from sibling chains on multi-chain $\text{MS}^2/\text{MS}^3$ spectra (`localize_single_chain_with_subtraction`).
+   - Breaks cross-chain $\omega$-degeneracy that is indistinguishable in $\text{MS}^2$ alone (e.g., resolving `PC 16:1(7)_18:1(11)` from `PC 16:1(9)_18:1(9)` when $\text{MS}^3$ isolates `[LPC 16:1 + H]+` at $m/z\ 494.3241$) and supports `ead3` *cis* (`Z`) / *trans* (`E`) inference on the isolated chain.
+4. **Blanksby `CID > OzID` 1,3-dioxolane *sn*-1 / *sn*-2 regioisomer resolution (`src/ms3.rs`, `src/stage2.rs`)**:
+   - Implements the headgroup-loss cyclic ketene-acetal (1,3-dioxolane) $\text{MS}^3$ OzID pathway (Brown et al., *Anal. Chem.* 2011; Pham et al., *Anal. Chem.* 2014; Poad et al., *Anal. Chem.* 2018): ozonolysis of the exocyclic $sn-2$ $\text{C}_1=\text{C}_2$ bond on `[PL + Na - headgroup]+` (e.g., `[PC + Na - 183.0660]+` at $m/z\ 599.5010$) yields the $sn-1$-diagnostic carbonate-aldehyde (`[C_{c1+4}H_{2c1+4-2d1}O_{5+ox1}Na]+`, e.g., $m/z\ 379.2455$ for $sn-1 = 16:0$) and Criegee (`+15.9949 Da`, $m/z\ 395.2404$) pair (`dioxolane_sn1_ozid_pair`), resolving $sn-1/sn-2$ regioisomers (`_` $\to$ `/`) alongside native acyl $\text{C}=\text{C}$ positions.
+
+---
+
+## v1.1.18
+
+### mzML & mzTab-M 2.0 I/O, 4D CCS modeling, Paternò–Büchi (`pb`) & Epoxidation (`epox`), Cardiolipin MS2 scoring, MS1 `M+2`/ISF deconvolution, and CPU/GPU Stage-3 acceleration
+
+- **Direct `.mzML` / `.mzML.gz` input and HUPO-PSI `mzTab-M 2.0` export (`src/mzml.rs`, `src/mztab.rs`)**:
+  - Native streaming `.mzML` and `.mzML.gz` parser decoding 32-bit and 64-bit IEEE-754 little-endian binary arrays (`MS:1000521`, `MS:1000523`) with or without zlib compression (`MS:1000574`), extracting MS level (`MS:1000511`), scan polarity (`MS:1000129`/`MS:1000130`), retention time in seconds or minutes (`MS:1000016`), ion-mobility drift time / $1/K_0$ / CCS (`MS:1002476`, `MS:1002815`, `MS:1002954`), and precursor isolation metadata (`MS:1000744`).
+  - Automatic `annotation.mztab` export conforming to the HUPO-PSI `mzTab-M 2.0.0-M` specification (`MTD`, `SMF`, `SML`, and `SME` tables with Shorthand2020 `idlevel` $\to$ MSI confidence mapping, SMILES/CXSMILES, theoretical/experimental neutral mass, adducts, and matched diagnostic fragment evidence).
+- **4D Ion-Mobility Collision Cross Section (`CCS`) engine (`src/ccs.rs`, `src/config.rs`)**:
+  - Mason–Schamp calibration from drift time ($\text{ms}$) or reduced mobility $1/K_0$ ($\text{V}\cdot\text{s/cm}^2$), class- and adduct-specific power-law $\text{CCS}_{\text{pred}}(m/z, \text{class}, \text{adduct}, \Sigma\text{db}, \Sigma\text{ox})$ with double-bond compaction ($-0.85\ \text{Å}^2/\text{db}$) and oxidation shift ($+2.1\ \text{Å}^2/\text{O}$), and configurable `WORKFLOW.ccs: true` / `PARAM.ccs_tol_pct` filtering and scoring.
+- **Stage-3 Paternò–Büchi (`pb`) and Epoxidation (`epox`) engines (`src/stage3_pb.rs`, `src/config.rs`)**:
+  - Supports `WORKFLOW.stage3: pb` (with `PARAM.s3_pb_reagent: acetone | 2-acetylpyridine | benzophenone`) and `WORKFLOW.stage3: epox` (mCPBA / Paternò epoxidation), predicting `[2+2]` oxetane retro-cleavage aldehyde/alkene pairs ($\Delta m = 26.0157\text{ Da}$ for acetone PB) and $+15.9949\text{ Da}$ oxirane ring-cleavage aldehyde/olefin pairs across 1-, 2-, and 3-chain lipids.
+- **Cardiolipin (`CL`, `MLCL`, `DLCL`) 4-chain MS2 scoring & hierarchical pruning (`src/fragments.rs`, `src/stage2_qc.rs`, `src/stage2.rs`)**:
+  - Full `[M-2H]2-` and `[M-H]-` carboxylate `[RCOO]-`, ketene/FA neutral-loss (`[M-2H-FA]2-`, `[M-2H-Ketene]2-`), and phosphatidic acid (`[PA-H]-`, `[LPA-H2O-H]-`) fragment simulation, paired with $O(N_{\text{FA}}^2)$ hierarchical pair pruning prior to 4-tuple assembly.
+- **MS1 Type-II `M+2` isotopologue & in-source fragmentation (`ISF`) deconvolution (`src/stage1.rs`)**:
+  - `deconvolve_ms1_isotopologues_and_isf` computes theoretical $^{13}\text{C}_2$ `M+2` envelopes for co-eluting $\Delta\text{db} = +1$ precursors (`+2.01565 Da`, $\Delta\text{RT} \le 0.15\text{ min}$) and flags co-eluting in-source fragments (`LPC` $\leftarrow$ `PC`, `DG` $\leftarrow$ `TG`, `Cer` $\leftarrow$ `HexCer`/`SM` within $\Delta\text{RT} \le 0.05\text{ min}$).
+- **Unified Stage-3 combinatorial solver, exact score factorization, and GPU/SIMD kernels (`src/stage3.rs`, `src/gpu.rs`, `src/peakmatch.rs`)**:
+  - Consolidated `src/stage3.rs` driver across all 10 Stage-3 engines with exact per-chain additive score factorization (`factorized_top_k_and_partition`, computing the exact Boltzmann partition function $Z = \prod_k \sum_{v_k} \exp(s_k(v_k)/\tau)$ in $O(\sum_k |V_k|)$), admissible A* branch-and-bound (`branch_and_bound_multi_chain`), and `infer_db_geometry_ze` vinylic multiplet *cis* (`Z`) / *trans* (`E`) inference in `ead1` and `uvpd2`.
+  - Compiled-in GPU / wide-SIMD batch scoring (`src/gpu.rs`, `PARAM.gpu: auto | true | false`) with embedded WGSL compute kernel (`STAGE3_BATCH_WGSL`) and `[f32; 8]` wide-SIMD execution.
+  - 1D Monge dynamic programming and $O(1)$ `0.01 Da` `SpectrumGrid` lookup in `src/peakmatch.rs` (`match_peaks`), eliminating per-candidate bipartite graph allocations and heap sorting.
+- **Joint Stage 2 + Stage 3 Bayesian posterior, portable HYDRA JSON models, branched-chain SMILES, and WebGL dashboard (`src/output.rs`, `src/rt_hydra.rs`, `src/smiles/forward.rs`, `src/assets/dashboard.js`)**:
+  - `apply_joint_stage2_stage3_posterior` combines Stage-2 (`s2_prob`) and Stage-3 (`s3_prob`) evidence over shared `prec_uid` candidates.
+  - Portable JSON model export/import (`HydraModelSnapshot::to_json_str` / `from_json_str`), $O(N \log M)$ Fenwick-tree `order_violations`, and stack-allocated `[f64; 39]` descriptors in `src/rt_hydra.rs`.
+  - Branched-chain `iso-` ($\omega-2$ methyl) and `anteiso-` ($\omega-3$ methyl) acyl SMILES generation (`src/smiles/forward.rs`, `src/nomenclature.rs`).
+  - Automatic Plotly `scattergl` WebGL rendering for large ($>2{,}000$ point) chromatogram and Kendrick mass-defect plots in `src/assets/dashboard.js`.
+
+---
+
+## v1.1.17
+
+### Calibrated `s2_prob` posterior and 22 core, Stage-2, Stage-3, SMILES/CXSMILES, RT, LDQ, and dashboard bug fixes
+
+- **Calibrated Stage-2 posterior column (`s2_prob`, `src/output.rs`, `src/stage2_select.rs`)**:
+  - `s2_score` preserves the raw Stage-2 `hybrid_score` in $[0, 1]$, while the new `s2_prob` column reports the null-anchored (`0.08`) temperature-scaled softmax posterior probability across competing Stage-2 candidates.
+- **Core mass, adduct, and chain-library fixes (`src/formula.rs`, `src/fragments.rs`, `src/lipid_def.rs`, `data/lipids_definition.json`)**:
+  - Fixed formate/acetate neutral-loss precursor mass (`prec_mz - mass(HCOOH)` for `[M+HCOO]-`, `prec_mz - mass(CH3COOH)` for `[M+CH3COO]-` / `[M+Ac-H]-`) in `src/fragments.rs`.
+  - Fixed `MGDG` `db_disp` (`1` $\to$ `0`) in `data/lipids_definition.json` so saturated `MGDG` species do not emit an impossible $-2\text{H}$ headgroup formula.
+  - Divided multi-charged precursor $m/z$ by $|z|$ (`CL [M-2H]2-`, $z = -2$) in `src/stage1.rs` and `src/stage2.rs`.
+  - Propagated deuterium label counts (`;dN`) into `ChainEntry` (`src/lipid_def.rs`) and `chain_element_counts` (`src/fragments.rs`) so deuterated internal standards (`PC 15:0_18:1;d7`) produce exact Stage-2 and Stage-3 fragment masses.
+- **Stage-2 & Stage-3 localization and stereochemistry fixes (`src/stage2.rs`, `src/stage3_*.rs`, `src/stage3_confidence.rs`, `src/smiles/`)**:
+  - Retained zero-hit Stage-2 candidates alongside matched rivals so `stage2_select` computes honest relative posteriors (`src/stage2.rs`).
+  - Updated `position_marginals` to accumulate probability mass across the union of double-bond and modification bitmasks rather than attributing joint probability separately to each site (`src/stage3_confidence.rs`).
+  - Added `exclusive_fragments_ppm` to prevent adjacent candidate fragments within `ms2_tol_ppm` from falsely canceling each other as non-exclusive (`src/stage3_confidence.rs`).
+  - Scoped `oad2` `idlevel = 4` candidate aggregation to each parent Stage-2 species (`src/stage3_oad2.rs`).
+  - Recomputed `smiles` via `smiles::name2smiles` whenever Stage 3 upgrades or aggregates a lipid identity (`src/stage3_*.rs`).
+  - Fixed CXSMILES stereobond `/` and `\` placement across conjugated/methylene-interrupted polyenes, partial stereochemical assignments (`18:2(9Z,12)`), sphingoid $\Delta^3$/$\Delta^4$ double bonds, and base-26 polymer `Sg:n` variable indices (`src/smiles/forward.rs`, `src/smiles/reverse.rs`).
+- **MGF, RT, LDQ, and HTML dashboard fixes (`src/mgf.rs`, `src/rt.rs`, `src/rt_liri.rs`, `src/ldq.rs`, `src/dashboard.rs`, `src/assets/dashboard.js`)**:
+  - Exempted deuterated internal standards (`;dN`) from `remove_d` de-isotoping (`src/mgf.rs`).
+  - Used non-anchor features for RT calibration residuals and computed exact leave-one-out (`LOO`) residuals in `rt_liri` (`src/rt.rs`, `src/rt_liri.rs`).
+  - Fixed LDQ `L3.5` (checking matched Stage-3 fragment count), `L3.2` (dynamic `rt_range` tolerance), and `L1.4` (`is_ok` gate) scoring (`src/ldq.rs`).
+  - Escaped `</script>` sequences in embedded dashboard JSON, fixed RDKit fallback rendering, and preserved numeric sorting on formatted table columns (`src/dashboard.rs`, `src/assets/dashboard.js`).
+
+---
+
+## v1.1.10
+
+### EAD3 tentative *cis* (`Z`) / *trans* (`E`) double-bond stereochemical inference and conclusiveness gating
+
+`WORKFLOW.stage3: ead3` (`src/stage3_ead3.rs`, `src/nomenclature.rs`) now performs a two-step hierarchical annotation:
+
+1. **Regioisomer (`Δ`) localization with allylic satellite consistency cap**: localizes double-bond positions `db_pos` via the whole-chain QC allylic V-shape profile, capping unoxidized allylic `-H`/`+H` satellite credit at `1.25 × homo_scaled` (`build_fast_ead_variants`) so mobile-proton closed-shell neutral alkane losses (e.g., `-C8H18` at $m/z\ 630.413$ in protonated `PE 18:1/18:1`) cannot mimic displaced allylic cleavages.
+2. **Post-localization `Z`/`E` stereochemical inference (`infer_chain_db_geometry`)**: for each localized double bond $d$, inspects the flanking vinylic cleavage multiplets on the headgroup side ($k_{\text{head}} = d - 1$, $\text{C}_{d-1}\text{–C}_d$, where *trans* `E` strongly enhances `+H` relative to `0•` and `-H`) and on the methyl side ($k_{\text{methyl}} = d + 1$, $\text{C}_{d+1}\text{–C}_{d+2}$, where *trans* `E` inverts `-H / 0• > 1`).
+3. **Per-bond conclusiveness gating (`Option<char>`)**: returns `Some('Z')` or `Some('E')` (emitting `18:1(9Z)` / `18:1(9E)` and `/C=C\` / `/C=C/` in SMILES) only when flanking vinylic multiplets pass five physical conclusiveness gates; returns `None` (withholding the `Z`/`E` suffix to emit bare `18:1(9)` or partial stereochemistry such as `PE 18:0/18:2(9Z,12)` and `PC 16:0/20:4(5Z,8,11,14Z)`) whenever a bond is bis-allylic masked in interior PUFAs, below the `15 cts` vinylic `0•` SNR floor, missing its H-transfer satellite, affected by heteroacyl saturated co-chain overlap on `C{d-1}–C{d}(-H)`, or discordant between sides.
+4. **Validation**: achieves **40 / 40 (100.0%)** `9Z` vs. `9E` accuracy across `PC 18:1/18:1` and `PE 18:1/18:1` at $10\text{ eV}$ and $12\text{ eV}$ KE (`dev/benchmarks/benchmark10`), and **57 / 57 (100.0%) `Z` (*cis*)** with **0% false *trans* (`E`)** on conclusive bonds across 397 `idlevel = 4` features (881 localized `C=C` bonds) in untargeted mouse liver LC-EAD-MS/MS (`testdata/liver-ead-gt`).
+
+---
+
 ## v1.1.7
 
-### Stage-2 simulation engines (`WORKFLOW.stage2`: `False`, `legacy`, `qc-cid`, `qc-ead`) and legacy Stage-2 fixes
+### Quantum-chemistry-based Stage-2 simulation engines (`WORKFLOW.stage2`: `False`, `legacy`, `qc-cid`, `qc-ead`) and legacy Stage-2 fixes
 
 `WORKFLOW.stage2` selects the MS2 fragment simulator used by Stage 2 when `WORKFLOW.lipidoracle: True`:
 

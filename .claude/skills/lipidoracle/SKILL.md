@@ -1,6 +1,6 @@
 ---
 name: lipidoracle
-description: Run LipidOracle to annotate lipids from LC-MS/MS data. Use whenever the task involves lipid annotation, lipidomics identification, an .mgf file of MS1/MS2 spectra, locating C=C or oxidation positions in acyl chains (EAD/UVPD/OAD/OzID), retention-time filtering of lipid IDs, or reading LipidOracle's annotation.csv / summary.csv / dashboard.html outputs. Also use when the user mentions "lipidoracle", "zambonilab/lipidoracle", or asks to configure lipidoracle.yaml.
+description: Run LipidOracle to annotate lipids from LC-MS/MS data. Use whenever the task involves lipid annotation, lipidomics identification, an .mgf or .mzML file of MS1/MS2 spectra, locating C=C or oxidation positions in acyl chains (EAD/UVPD/OAD/OzID), retention-time filtering of lipid IDs, or reading LipidOracle's annotation.csv / summary.csv / dashboard.html outputs. Also use when the user mentions "lipidoracle", "zambonilab/lipidoracle", or asks to configure lipidoracle.yaml.
 ---
 
 # LipidOracle
@@ -11,7 +11,7 @@ OzID spectra — C=C and oxidation positions within acyl chains.
 
 A run has three **stages** (`s1` MS1, `s2` MS2, `s3` acyl-chain positions) and
 parameters are named after the stage that owns them (`s2_lo_score_cutoff`,
-`s3_min_score`). Stages are steps; **idlevel** (1–4) is a different axis
+`s3_post_min_mass`). Stages are steps; **idlevel** (1–4) is a different axis
 describing how much detail a result carries. `ms1_*`/`ms2_*` parameters refer
 to the *MS level* of the data, not a stage.
 
@@ -21,13 +21,13 @@ standalone binary, and no public source build. Every run happens through
 
 ## The whole workflow
 
-LipidOracle takes **one input folder** containing a single `.mgf` file (MS1 and
+LipidOracle takes **one input folder** containing a single `.mgf` or `.mzML` file (MS1 and
 MS2 scans together) and **one output folder**. It is a batch tool: one command,
 no interactive prompts, no network calls.
 
 ### 0. Getting the MGF
 
-LipidOracle does not read vendor formats or mzML, and does not do peak picking.
+LipidOracle reads MGF or mzML, but not vendor formats, and does not do peak picking.
 Feature detection and MGF export happen upstream, in **MASSter** or **MZmine**.
 
 **MASSter** (Zamboni lab, same authors — the smoothest path, and it can import
@@ -104,7 +104,7 @@ Then `study.get_id()`, `study.id_select(score=(0.8, 1.0))`, and
 ### 1. Pull the image
 
 ```bash
-docker pull zambonilab/lipidoracle:1.0.267
+docker pull zambonilab/lipidoracle:1.2.6
 ```
 
 Version 1.0+ is a Rust rewrite. The old Python implementation is
@@ -117,12 +117,13 @@ its configs with 1.0.
 docker run --rm \
   -v /abs/path/to/input:/input \
   -v /abs/path/to/output:/output \
-  zambonilab/lipidoracle:1.0.267
+  zambonilab/lipidoracle:1.2.6
 ```
 
 If no `lipidoracle.yaml` exists in the input or output folder, LipidOracle
 writes a fully commented default to `<output>/lipidoracle.yaml` and **exits
-without annotating anything**. This is expected behaviour, not an error.
+without annotating anything**. This is expected behaviour, not an error. To skip
+this step and run straight away on the defaults, pass `--run-defaults`.
 
 Read that file, edit it for the dataset, then re-run the identical command.
 
@@ -161,19 +162,22 @@ The entrypoint forwards arguments to the binary. Useful ones:
 
 ```bash
 docker run --rm -v /abs/in:/input -v /abs/out:/output \
-  zambonilab/lipidoracle:1.0.267 --polarity neg --quiet
+  zambonilab/lipidoracle:1.2.6 --polarity neg --quiet
 ```
 
 | Flag | Meaning |
 | --- | --- |
+| `--run-defaults` | Run with the default parameters when no `lipidoracle.yaml` is found, instead of writing one and stopping. |
+| `-j <n>` | Worker threads (overrides `PARAM.ncores`; 0 = all cores). |
 | `-p`, `--params <file>` | Use a specific YAML instead of the auto-discovered one. Path must be inside a mounted volume. Supplying it also skips the "write default and stop" step. |
 | `--polarity pos\|neg` | Force polarity. Default: inferred from the MGF `CHARGE` field. |
 | `-d`, `--debug` | Verbose diagnostic logging. |
 | `-q`, `--quiet` | Suppress progress messages. |
 | `--no-dashboard-single-file` | Skip the portable single-file dashboard export. |
 
-`-i`/`--input` and `-o`/`--output` are already set by the entrypoint; don't pass
-them.
+The entrypoint sets `INPUT=/input` and `OUTPUT=/output`. `-i`/`--input` and
+`-o`/`--output` override them, which is how a single mount works:
+`-v "$PWD":/work -w /work ... -i input/x.mgf -o runs/x`.
 
 ## Configuring a run
 
@@ -183,9 +187,9 @@ the file has a sensible default.
 ```yaml
 WORKFLOW:
   lipidoracle: True      # internal MS1/MS2 engine — keep on
-  stage2: legacy          # False | legacy | qc-cid | qc-ead
-  stage3: False           # False | ead1 | ead2 | ead3 | uvpd | uvpd2 | oad | oad2 | ozid
-  rt_check: liri         # False | liri | hydra | legacy
+  stage2: qc-cid          # False | legacy | qc-cid | qc-ead
+  stage3: False           # False | ead1 | ead2 | ead3 | uvpd | uvpd2 | oad | oad2 | ozid | had
+  rt_check: hydra         # False | liri | hydra | legacy
   library_extra: [ ]     # optional extra CSV libraries
   is_peaks: ''            # optional internal-standard CSV
 ```
@@ -200,8 +204,8 @@ it before changing anything outside `WORKFLOW:`.
 
 | Value | Use for |
 | --- | --- |
-| `legacy` (or `True`, default) | Empirical rule-based headgroup (`data/diag_cid_hg.json`) and acyl/alkyl/sphingoid cleavage simulator. Includes ether-`PE`/`PS` acylium gating, conserved `TG`/`DG` symmetry reaction degeneracy, `SM`/`HexCer`/`LacCer` sphingoid dehydration and amide ketene losses, `PC [M+Na]+` sodiated ketene loss, and negative-mode `FA [M-H]-`, `[M+HCOO]-`, and `[M+Ac-H]-` support. |
-| `qc-cid` | First-principles RRKM/TS-2D QC-CID simulator ($E^* = 46\text{ kcal/mol}$, $s_{\text{eff}} = 8.5$) for CID/HCD spectra. Filters high-barrier ($>50\text{ kcal/mol}$) headgroup artifacts and adds `TG`/`DG [M+Na]+` $\text{Na}^+$-retained `[M+Na-RCOOH]+` ions, `PE`/`PS [M+H]+` ketene losses, `PC [M+H]+` *sn*-1 ketene/FA losses, and PUFA ($\text{db} \ge 4$) retro-ene `[RCOO-CO2]-` ions. |
+| `legacy` | Empirical rule-based headgroup (`data/diag_cid_hg.json`) and acyl/alkyl/sphingoid cleavage simulator. Includes ether-`PE`/`PS` acylium gating, conserved `TG`/`DG` symmetry reaction degeneracy, `SM`/`HexCer`/`LacCer` sphingoid dehydration and amide ketene losses, `PC [M+Na]+` sodiated ketene loss, and negative-mode `FA [M-H]-`, `[M+HCOO]-`, and `[M+Ac-H]-` support. |
+| `qc-cid` (or `True`, default) | First-principles RRKM/TS-2D QC-CID simulator ($E^* = 46\text{ kcal/mol}$, $s_{\text{eff}} = 8.5$) for CID/HCD spectra. Filters high-barrier ($>50\text{ kcal/mol}$) headgroup artifacts and adds `TG`/`DG [M+Na]+` $\text{Na}^+$-retained `[M+Na-RCOOH]+` ions, `PE`/`PS [M+H]+` ketene losses, `PC [M+H]+` *sn*-1 ketene/FA losses, and PUFA ($\text{db} \ge 4$) retro-ene `[RCOO-CO2]-` ions. |
 | `qc-ead` | First-principles 10–20 eV QC-EAD stage-2 simulator for EAD spectra. Combines `qc-cid` thermal channels with EAD electronic/radical headgroup and glycerol-backbone diagnostics (`PC`/`LPC [M+H]+` `GPC+H-CH3OH` $m/z\ 226.0839$ and `GPC+H` $m/z\ 258.1101$, `SM [M+H]+` C2–C3 phosphocholine cleavages $m/z\ 225.0999 / 253.0948$, homolytic ester C–O acyloxyl radical loss `[M+Adduct-RCOO•]+`, Baba's regioisomeric *sn*-1 glycerol C1–C2 radical loss `[M+Adduct-R1COOCH2•]+`, and sphingoid C2–C3 backbone ions). |
 | `False` | Skips stage 2 and reports stage-1 accurate-mass matches only. |
 
@@ -214,14 +218,15 @@ dissociation method.
 | --- | --- |
 | `ead1` | Chain-ladder engine for double bonds. No oxygen support at all — `;O` species are dropped. |
 | `ead2` | Exact-formula cleavage engine; required for anything oxidised (`;O`). |
-| `ead3` | Hybrid of `ead2` with a bounded DFT-informed, observed-data-calibrated correction for coupled motifs such as divinyl-carbinols. |
+| `ead3` | `ead2`'s exact-formula model with a whole-chain quantum-chemistry radical evaluation, plus *cis* (`Z`) / *trans* (`E`) assignment of localised double bonds from the flanking vinylic fragments (`18:1(9Z)` vs `18:1(9E)`; withheld when inconclusive). Handles `;O` species. |
 | `uvpd` | 193/213 nm photodissociation data (unoxidised chains). |
 | `uvpd2` | Whole-chain quantum-chemistry multi-wavelength UVPD engine supporting 193, 213 (default), 266, and 355 nm across unoxidised (`C=C`) and oxidised (`-OH`, `=O`) chains (`PARAM.s3_uvpd_wavelength_nm`). |
 | `oad` / `oad2` | MS-DIAL OAD rules (validated for PC `[M+H]+`, TG `[M+NH4]+`, SM `[M+H]+`; `oad2` jointly competes candidates across all stage-2 parents for a feature). |
 | `ozid` | Aldehyde/Criegee diagnostic pairs on the validated PC/PE `[M+H]+`, PI `[M+Na]+`, and DG/TG `[M+NH4]+` profiles. Everything else fails closed. |
+| `had` | Hydrogen-attachment dissociation spectra. |
 
-With `ead2` on oxidised species, also raise `PARAM.s3_max_candidates` to
-30000 — see below.
+On oxidised species keep `PARAM.s3_max_candidates` at its default (100000) or
+above — see below.
 
 ### Choosing the RT model
 
@@ -230,8 +235,8 @@ matching:
 
 | Value | Behaviour |
 | --- | --- |
-| `liri` (default) | Fits a per-class retention index from this run's own confident MS2 hits. Safe, but leaves classes with no MS2 evidence (e.g. idlevel-1 FA/CE hits) unfiltered. |
-| `hydra` | Cross-class hydrophobicity model sharing information via headgroup fragments; can also flag idlevel-1 hits with zero MS2 confirmation. Stricter, needs tuning. |
+| `liri` | Fits a per-class retention index from this run's own confident MS2 hits. Safe, but leaves classes with no MS2 evidence (e.g. idlevel-1 FA/CE hits) unfiltered. |
+| `hydra` (default) | Cross-class hydrophobicity model sharing information via headgroup fragments; can also flag idlevel-1 hits with zero MS2 confirmation. Stricter than `liri`. |
 | `legacy` | The original two-regression model (generic formula + per-class), always run together. |
 | `False` | No RT filtering. |
 
@@ -287,12 +292,11 @@ output before changing another.
 
 Two of these are worth knowing before a run rather than after.
 
-**`s3_max_candidates`** (10000) caps enumeration per feature; beyond it the
+**`s3_max_candidates`** (100000) caps enumeration per feature; beyond it the
 candidate list is stride-sampled. A single oxidised token such as `20:4;O`
-enumerates **~22,300** candidates, so on oxidised work the default silently
-discards the true structure *before scoring ever runs*. The output is
-indistinguishable from a scoring failure. **Raise it to 30000 whenever
-`stage3: ead2` is set on `;O` species.**
+enumerates **~22,300** candidates and `20:3;O2` **~74,700**, so a lower cap
+silently discards the true structure *before scoring ever runs*. The output is
+indistinguishable from a scoring failure. **Do not lower it on `;O` work.**
 
 **`s3_selection`** (`posterior`) decides which positional candidates get
 reported and when idlevel 4 commits to a position. `posterior` keeps the
@@ -369,16 +373,16 @@ The repository ships two ready-to-run datasets under `testdata/`:
 | Symptom | Cause |
 | --- | --- |
 | Runs and exits immediately, only writes `lipidoracle.yaml` | Expected first-run behaviour. Re-run the same command. |
-| "Cannot find input MGF" | No `.mgf` under `/input`, or the volume mount used a relative path. |
+| "Cannot find input MGF" | No `.mgf`/`.mzML` under `/input`, or the volume mount used a relative path. |
 | `summary.csv` reports 0 MS1 features | The MGF has no `MSLEVEL=1` blocks, or no `MSLEVEL` at all (defaults to 2). Re-export from MASSter/MZmine including MS1. |
 | All RT values look ~60x too small | The MGF used minutes in `RTINSECONDS`. Re-export rather than patching the file. |
 | Results can't be joined to the upstream feature table | The MGF was exported without `FEATURE_ID`, so `mgf_feat` is empty. |
 | Config changes have no effect | Edited a file outside the mounted output folder, or a stray `*.yaml` in the output folder is being picked up first. |
-| `WORKFLOW.stage3: unrecognized value` | Use `False`, `ead1`/`v1`, `ead2`/`v2`, `uvpd`, `oad`, or `ozid`. |
+| `WORKFLOW.stage3: unrecognized value` | Use `False`, `ead1`, `ead2`, `ead3`, `uvpd`, `uvpd2`, `oad`, `oad2`, `ozid`, or `had`. |
 | No idlevel 3 rows | `stage3` is `False`, or the data is CID and carries no EAD/UVPD/OAD/OzID fragments. |
 | idlevel 3 has candidates but idlevel 4 names no positions | Expected under `s3_selection: posterior` when the spectrum did not determine one. Check `top_prob` and `cred95` in `diag/s3_resolvability.csv` before changing anything. |
-| Oxidised lipids localise poorly | `stage3: ead1` ignores `;O` species entirely — use `ead2`. If already on `ead2`, `s3_max_candidates` is likely too low; raise it to 30000. |
-| Too many IDs removed | `rt_check: hydra` is strict; try `liri`, or `False` to see the unfiltered set. |
+| Oxidised lipids localise poorly | `stage3: ead1` ignores `;O` species entirely — use `ead2` or `ead3`. If already on one of them, check that `s3_max_candidates` was not lowered below 100000. |
+| Too many IDs removed | `rt_check: hydra` (the default) is the stricter engine; try `liri`, or `False` to see the unfiltered set. |
 | Dashboard plots are blank | Offline machine — the CDN libraries could not load. The CSVs are unaffected. |
 | `oad`/`ozid` finds nothing on data you expect it to handle | Both fail closed outside their validated profile: `oad` is unoxidised diacyl PC `[M+H]+` only; `ozid` is PC/PE `[M+H]+`, PI `[M+Na]+`, DG/TG `[M+NH4]+` only. Other classes, adducts, oxidised lipids, ether chains, and sphingoid bases are skipped, not approximated. |
 

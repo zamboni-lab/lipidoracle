@@ -128,13 +128,12 @@ Negative-mode coverage comes from the `adducts_neg` entries of `data/lipids_defi
 
 ## Optional libraries
 
-Three optional sources can be added to the internal search:
+External reference libraries can be added to the internal search:
 
 | Source | Enable with | Intended use |
 | --- | --- | --- |
 | Custom CSV or CSV.GZ | `WORKFLOW.library_extra` | Standards, project-specific targets, and curated extensions. |
-| LipiDex | `WORKFLOW.lipidex: true` | Testing or comparison with that library. Requires `lipidoracle: true`. |
-| LipidBlast | `WORKFLOW.lipidblast: true` | Testing or comparison. Some classes are excluded by default because they create frequent false positives. |
+| Internal-standard CSV | `WORKFLOW.is_peaks` | Deuterated or labeled internal standards (such as the bundled EquiSPLASH, LightSPLASH, and UltimateSPLASH tables in `/data`). |
 
 The dashboard lists the libraries actually used for a run. Treat that list, the retained YAML, and the copied input MGF as the minimum reproducibility record.
 

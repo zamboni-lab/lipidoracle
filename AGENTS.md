@@ -22,28 +22,28 @@ Supporting references, both linked from the skill:
 
 ## The one-paragraph version
 
-LipidOracle starts from an `.mgf`; it does not read vendor formats or mzML and
+LipidOracle starts from an `.mgf` or `.mzML`; it does not read vendor formats and
 does not do peak picking. Produce the MGF upstream with
 [MASSter](https://github.com/zamboni-lab/masster-dist)
 (`sample.find_features()` → `sample.find_ms2()` → `sample.export_mgf(...)`, and
 `study.import_oracle(...)` to pull the results back) or with MZmine. Both MS1
 and MS2 scans go in one file, tagged with `MSLEVEL`.
 
-Then put that single `.mgf` in a folder, pick an output folder, and run:
+Then put that single file in a folder, pick an output folder, and run:
 
 ```bash
-docker run --rm -v /abs/in:/input -v /abs/out:/output zambonilab/lipidoracle:1.0.267
+docker run --rm -v /abs/in:/input -v /abs/out:/output zambonilab/lipidoracle:1.2.6
 ```
 
 The first run writes a commented `lipidoracle.yaml` into the output folder and
-exits without annotating — that is expected. Review the file, then run the exact
+exits without annotating — that is expected (`--run-defaults` skips this step). Review the file, then run the exact
 same command again to get `annotation.csv`, `summary.csv`, `dashboard.html`, and
 `diag/`.
 
 ## Things that commonly go wrong
 
 - Relative `-v` paths create empty Docker volumes. Always mount absolute paths.
-- More than one `.mgf` in the input folder makes auto-detection ambiguous.
+- More than one `.mgf` or `.mzML` in the input folder makes auto-detection ambiguous.
 - An MGF without `MSLEVEL` lines is read as MS2-only — the MS1 stage then finds
   nothing. `RTINSECONDS` must be seconds, and `FEATURE_ID` is what links results
   back to the upstream feature table.
@@ -63,7 +63,7 @@ an agent misrepresents a LipidOracle run.
   spectrum's own best candidate, so the top hit always reads 1.0 whether the
   evidence is decisive or absent. It ranks within a spectrum; it does not measure
   confidence, and it is not comparable across stage-3 engines (`ead1`, `ead2`,
-  `uvpd`, `oad`, `ozid` — selected via `WORKFLOW.stage3`).
+  `ead3`, `uvpd`, `uvpd2`, `oad`, `oad2`, `ozid`, `had` — selected via `WORKFLOW.stage3`).
 - **A `name` ending in `[DB sn1: ...]`** is a name plus a confidence tail. Strip
   everything from ` [` onward before parsing; the remainder is a strict
   Shorthand2020 name.

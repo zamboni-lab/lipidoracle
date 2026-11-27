@@ -8,11 +8,11 @@ RT filtering is optional. Use it conservatively for a new chromatography method,
 
 ```yaml
 WORKFLOW:
-  rt_check: liri       # false, liri, hydra, or legacy
+  rt_check: hydra      # false, liri, hydra (default), or legacy
   rt_ref: ''            # optional external anchors
 
 PARAM:
-  rt_deviation_cutoff: 0.10
+  rt_deviation_cutoff: 0.15
 ```
 
 Only one selected RT engine runs per analysis:
@@ -20,8 +20,8 @@ Only one selected RT engine runs per analysis:
 | Value | Engine | Main use |
 | --- | --- | --- |
 | `false` | None | No RT-based removal. Use while validating a new method or investigating unexpected behavior. |
-| `liri` | Lipid Retention Index | Default, conservative in-run per-class model. Best when the run has sufficient confirmed homologous series. |
-| `hydra` | HYDrophobic Retention Axis | Cross-class model that can assess zero-shot classes. More aggressive, especially for level-1 candidates. |
+| `liri` | Lipid Retention Index | Conservative in-run per-class model. Best when the run has sufficient confirmed homologous series. |
+| `hydra` | HYDrophobic Retention Axis | Default. Cross-class model that can assess zero-shot classes. More aggressive, especially for level-1 candidates. |
 | `legacy` or `true` | Legacy models | Historical comparison or rollback. Runs generic formula and class-specific regressions together. |
 
 An unrecognized value fails configuration validation rather than silently disabling RT checking.
@@ -96,7 +96,7 @@ PARAM:
   rt_hydra_anchor_min_score: 0.7
   rt_hydra_check_minlevel: 1
   rt_hydra_z_soft: 3.0
-  rt_hydra_z_soft_ms1: 0.75
+  rt_hydra_z_soft_ms1: 2.5
   rt_hydra_z_hard: 5.0
   rt_hydra_z_compete: 4.0
   rt_hydra_r_max: 8.0
@@ -105,7 +105,7 @@ PARAM:
   rt_hydra_lambda: 3.0
 ```
 
-HYDRA combines absolute and nearby-anchor relative evidence. It can compete candidates within the same precursor when one candidate is RT-comfortable and another is an RT outlier. It is powerful for zero-shot classes, but the special default level-1 soft threshold (`rt_hydra_z_soft_ms1: 0.75`) is intentionally strict and can remove many level-1 calls. Raise it toward `rt_hydra_z_soft`, or set it to `0` to disable the special level-1 threshold, only after reviewing representative diagnostics.
+HYDRA combines absolute and nearby-anchor relative evidence. It can compete candidates within the same precursor when one candidate is RT-comfortable and another is an RT outlier. It is powerful for zero-shot classes, but the special default level-1 soft threshold (`rt_hydra_z_soft_ms1: 2.5`) is intentionally strict and can remove many level-1 calls. Raise it toward `rt_hydra_z_soft`, or set it to `0` to disable the special level-1 threshold, only after reviewing representative diagnostics.
 
 ## Legacy
 

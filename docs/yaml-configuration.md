@@ -5,7 +5,7 @@ A LipidOracle configuration is a YAML file with two top-level sections:
 - `WORKFLOW` selects **what** to run and which files to use. Start here.
 - `PARAM` controls **how** matching, filtering, scoring, and reporting behave. The supplied defaults are deliberately broad and should normally be retained until a run is evaluated.
 
-The shipped [`data/lipidoracle.yaml`](../data/lipidoracle.yaml) is the full, commented template. Configuration names are case-sensitive. Use YAML booleans such as `true` and `false`, and quote strings that contain special characters.
+The shipped [`lipidoracle.yaml`](../.claude/skills/lipidoracle/reference/lipidoracle.default.yaml) (`/data/lipidoracle.yaml` in the image) is the full, commented template. Configuration names are case-sensitive. Use YAML booleans such as `true` and `false`, and quote strings that contain special characters.
 
 ## Start with `WORKFLOW`
 
@@ -15,12 +15,10 @@ VERSION: x.y.z
 WORKFLOW:
   mz_target: ''
   lipidoracle: true
-  stage2: legacy
-  lipidex: false
-  lipidblast: false
+  stage2: qc-cid
   library_extra: []
   stage3: false
-  rt_check: liri
+  rt_check: hydra
   rt_ref: ''
   is_peaks: ''
 ```
@@ -31,12 +29,10 @@ WORKFLOW:
 | --- | --- | --- |
 | `mz_target` | empty string or target CSV | Restricts analysis to precursor targets. The CSV supplies target *m/z* values. Useful for focused QA or validation, not routine untargeted discovery. |
 | `lipidoracle` | `true` / `false` | Enables the internal MS1 and MS2 workflow. Stage 1 runs whenever it is enabled. |
-| `stage2` | `false`, `true` / `legacy`, `qc-cid`, or `qc-ead` | Selects the stage-2 MS2 fragment simulation engine (`legacy` default). Set `false` to skip stage 2 and run stage 1 only. See [MS1 and MS2 matching](ms1-ms2-matching.md). |
-| `lipidex` | `true` / `false` | Adds LipiDex comparison entries. Requires `lipidoracle: true`; functionality is more limited than for the internal library. |
-| `lipidblast` | `true` / `false` | Adds LipidBlast entries. See `lipidblast_skip` before enabling it for routine work. |
+| `stage2` | `false`, `true` / `qc-cid`, `legacy`, or `qc-ead` | Selects the stage-2 MS2 fragment simulation engine (`qc-cid` default). Set `false` to skip stage 2 and run stage 1 only. See [MS1 and MS2 matching](ms1-ms2-matching.md). |
 | `library_extra` | list of `.csv` or `.csv.gz` paths | Appends external library files. Paths may be local relative paths or container paths such as `/data/...`. |
-| `stage3` | `false`, `ead1`, `ead2`, `ead3`, `uvpd`, `uvpd2` (`uvpd193`, `uvpd213`, `uvpd266`, `uvpd355`), `oad`, `oad2`, or `ozid` | Runs one acquisition-specific chain-localization engine after stages 1 and 2. See [Stage 3 with EAD](stage3-ead.md) and [Oxidation](oxidation.md). |
-| `rt_check` | `false`, `liri`, `hydra`, or `legacy` | Runs one RT checking engine. `liri` is the default conservative choice. See [Retention time](retention-time.md). |
+| `stage3` | `false`, `ead1`, `ead2`, `ead3`, `uvpd`, `uvpd2` (`uvpd193`, `uvpd213`, `uvpd266`, `uvpd355`), `oad`, `oad2`, `ozid`, or `had` | Runs one acquisition-specific chain-localization engine after stages 1 and 2. See [Stage 3 with EAD](stage3-ead.md) and [Oxidation](oxidation.md). |
+| `rt_check` | `false`, `liri`, `hydra`, or `legacy` | Runs one RT checking engine. `hydra` is the default; `liri` is the more conservative choice. See [Retention time](retention-time.md). |
 | `rt_ref` | empty string or RT reference CSV | Optional external RT anchors with columns `hg,c,db,mod,rt`. The engine aligns this file onto the current run's RT axis before using it. |
 | `is_peaks` | empty string or internal-standard CSV | Adds internal-standard peak matching at stage 1. Bundled EquiSPLASH, LightSPLASH, and UltimateSPLASH files can be used. |
 
@@ -46,8 +42,8 @@ WORKFLOW:
 
 | `stage2` value | Intended evidence | Scope and behavior |
 | --- | --- | --- |
-| `legacy` or `true` | Routine CID/HCD or EAD (default) | Empirical rule-based headgroup (`data/diag_cid_hg.json`) and acyl/alkyl/sphingoid fragment simulator. Includes ether-`PE`/`PS` acylium gating, conserved `TG`/`DG` symmetry reaction degeneracy, `SM`/`HexCer`/`LacCer` sphingoid dehydration and amide ketene losses, `PC [M+Na]+` sodiated ketene loss, and negative-mode `FA [M-H]-` and `[M+Ac-H]-` / `[M+HCOO]-` profiles. |
-| `qc-cid` | Collision-induced dissociation (CID/HCD) | First-principles RRKM/TS-2D master-equation CID simulator ($E^* = 46\text{ kcal/mol}$, $s_{\text{eff}} = 8.5$). Prunes high-barrier ($>50\text{ kcal/mol}$) headgroup artifacts and adds `TG`/`DG [M+Na]+` $\text{Na}^+$-retained `[M+Na-RCOOH]+` ions, `PE`/`PS [M+H]+` ketene losses, `PC [M+H]+` *sn*-1 ketene/FA losses, and PUFA ($\text{db} \ge 4$) retro-ene `[RCOO-CO2]-` ions. |
+| `qc-cid` or `true` | Collision-induced dissociation (CID/HCD, default) | First-principles RRKM/TS-2D master-equation CID simulator ($E^* = 46\text{ kcal/mol}$, $s_{\text{eff}} = 8.5$). Prunes high-barrier ($>50\text{ kcal/mol}$) headgroup artifacts and adds `TG`/`DG [M+Na]+` $\text{Na}^+$-retained `[M+Na-RCOOH]+` ions, `PE`/`PS [M+H]+` ketene losses, `PC [M+H]+` *sn*-1 ketene/FA losses, and PUFA ($\text{db} \ge 4$) retro-ene `[RCOO-CO2]-` ions. |
+| `legacy` | Empirical rule-based CID/HCD or EAD | Empirical rule-based headgroup (`data/diag_cid_hg.json`) and acyl/alkyl/sphingoid fragment simulator. Includes ether-`PE`/`PS` acylium gating, conserved `TG`/`DG` symmetry reaction degeneracy, `SM`/`HexCer`/`LacCer` sphingoid dehydration and amide ketene losses, `PC [M+Na]+` sodiated ketene loss, and negative-mode `FA [M-H]-` and `[M+Ac-H]-` / `[M+HCOO]-` profiles. |
 | `qc-ead` | 10–20 eV electron-activated dissociation (EAD) | First-principles 10–20 eV QC-EAD stage-2 simulator. Combines the `qc-cid` thermal channels with EAD-specific electronic/radical headgroup and glycerol-backbone diagnostics (`GPC+H-CH3OH` $m/z\ 226.0839$, `GPC+H` $m/z\ 258.1101$, `SM` C2–C3 phosphocholine cleavages $m/z\ 225.0999 / 253.0948$, homolytic ester acyloxyl radical loss `[M+Adduct-RCOO•]+`, Baba's regioisomeric *sn*-1 glycerol C1–C2 radical loss `[M+Adduct-R1COOCH2•]+`, and sphingoid C2–C3 backbone ions). |
 | `false` | MS1-only screening | Skips stage 2 entirely and reports stage-1 accurate-mass matches only. |
 
@@ -60,7 +56,7 @@ Do not use an engine simply because it produces more detailed names. The engine 
 | `false` | Routine CID/HCD or no localization data | Skip stage 3. Stage 2 results remain valid. |
 | `ead1` | EAD chain-cleavage spectra | Heuristic C=C localization for unoxidized species. Oxidized species are skipped. |
 | `ead2` | EAD chain-cleavage spectra | Exact-formula C=C, hydroxyl, and ketone candidate model. Required for supported oxidized-lipid localization. |
-| `ead3` | EAD chain-cleavage spectra | Hybrid of `ead2`: identical exact-formula model plus a bounded DFT-informed, observed-data-calibrated correction for specific non-additive local motifs (e.g. 12-HETE's divinyl-carbinol). Use `s3_intensity_scaling: none`. |
+| `ead3` | EAD chain-cleavage spectra | Whole-chain quantum-chemistry (`lipidoracle-qc`) radical evaluation on top of `ead2`'s exact-formula model (capturing allylic/bis-allylic V-shape, capto-dative hydroxy-pentadienyl, vinylic $\sigma$-radical barrier, $\alpha$-oxo, and Gasteiger–Marsili carboxyl inductive damping) plus post-localization *cis* (`Z`) / *trans* (`E`) double-bond stereochemical inference from flanking vinylic multiplets (`18:1(9Z)` vs. `18:1(9E)`, withholding the suffix when inconclusive). |
 | `uvpd` | 193/213 nm UVPD | UVPD-specific allylic cleavage model for unoxidized chains. |
 | `uvpd2` | 193, 213 (default), 266, or 355 nm UVPD | Whole-chain quantum-chemistry (`lipidoracle-qc`) multi-wavelength UVPD engine supporting both unoxidized (`C=C`) and oxidized (`-OH`, `=O`) chains (`PARAM.s3_uvpd_wavelength_nm`). |
 | `oad` | OAD spectra | OAD profile-gated workflow. Existing validation is strongest for PC `[M+H]+`, TG `[M+NH4]+`, and SM `[M+H]+`; other supported classes are extrapolations. |
@@ -179,6 +175,7 @@ Other important stage-3 controls are:
 | Key | Purpose |
 | --- | --- |
 | `s3_min_margin`, `s3_min_matched` | EAD1 assertion gates for top-two raw-score separation and matched fragment count. |
+| `s3_min_own_site_frags` | EAD3 idlevel-4 gate: minimum matched site fragments per asserted C=C whose m/z no saturated co-chain also predicts (default 1; 0 disables). |
 | `s3_ead2_gate_db_on_resolvability` | Experimental EAD2 gate for C=C assertions. Disabled by default because it has a steep recall cost. |
 | `s3_report_position_tuples` | EAD2 output option that reports joint position hypotheses instead of independent per-position marginals. |
 | `s3_uvpd_wavelength_nm` | Laser wavelength in nm for `uvpd2` (`193`, `213` [default], `266`, or `355`). |
@@ -187,7 +184,7 @@ Other important stage-3 controls are:
 
 ### Retention time and diagnostics
 
-`rt_deviation_cutoff` is the final generic formula-model check. Values from 0 to 1 are fractions of the observed RT span, values above 1 are seconds, and `0` disables that final cutoff. The default `0.10` is intentionally loose. The `rt_liri_*`, `rt_hydra_*`, and `rt_legacy_*` families only apply to their respective selected engine. See [Retention time](retention-time.md).
+`rt_deviation_cutoff` is the final generic formula-model check. Values from 0 to 1 are fractions of the observed RT span, values above 1 are seconds, and `0` disables that final cutoff. The default `0.15` is intentionally loose. The `rt_liri_*`, `rt_hydra_*`, and `rt_legacy_*` families only apply to their respective selected engine. See [Retention time](retention-time.md).
 
 For troubleshooting, `debug: true` enables verbose logs, while `ms2id_cleanup` and `ms1_filter` control consistency filtering. Disable them only for diagnosis. `lipidomics_data_quality_scoring: true` adds lipidomics data-quality columns.
 

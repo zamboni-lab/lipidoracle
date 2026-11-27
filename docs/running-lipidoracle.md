@@ -12,13 +12,8 @@ Docker is the simplest reproducible option. Pull the current image:
 docker pull zambonilab/lipidoracle
 ```
 
-Put one `.mgf` file in an input folder, and make a separate output folder. The container
-wrapper uses `/input` and `/output` by default:
-
-The two folders have to be different. The run writes its own copy of the configuration into
-`/output`, so mapping one folder to both places overwrites the `lipidoracle.yaml` it was about to
-read; the wrapper then falls back to the default workflow, annotates nothing, and every count in
-`summary.csv` is zero.
+Put an `.mgf` or `.mzML` file in an input folder, and provide an output folder. The container
+uses `/input` and `/output` by default:
 
 ```bash
 docker run --rm \
@@ -27,40 +22,57 @@ docker run --rm \
   zambonilab/lipidoracle
 ```
 
-If `lipidoracle.yaml` is in the input folder, it is used and the run annotates straight away, which
-is how the paper's benchmarks are laid out. Otherwise the first execution writes a fully commented
-default to the output folder and stops so it can be reviewed; run the same command again after
-editing it.
-
-One spectrum is annotated per run. With several `.mgf` files in the input folder the run takes the
-first in alphabetical order, so give each spectrum its own folder, or name the file with
-`-e INPUT=/input/<name>.mgf`. Any file the configuration names, such as a custom library or an RT
-reference, has to sit beside it in the input folder or be a path that exists in the container.
-
-To use different mounted locations, set `INPUT` and `OUTPUT` environment variables for the wrapper
-instead of passing duplicate `--input` or `--output` flags:
+Alternatively, you can mount a single directory to `/work` to read the spectrum and write results in the same folder:
 
 ```bash
 docker run --rm \
-  -e INPUT=/work/input -e OUTPUT=/work/results \
   -v "$PWD:/work" \
   zambonilab/lipidoracle
 ```
 
-The image includes runtime assets under `/data`, including the default YAML and library template. A custom library or RT-reference file must be available in the mounted filesystem, for example `/work/my_library.csv`.
+If `lipidoracle.yaml` is in the output or input folder, it is used and the run annotates straight away, which
+is how the paper's benchmarks are laid out. Otherwise the first execution writes a fully commented
+default `lipidoracle.yaml` to the output folder and stops so it can be reviewed; run the same command again after
+editing it, or pass `--run-defaults` (or `-e LIPIDORACLE_RUN_DEFAULTS=1`) to seed `lipidoracle.yaml` and run immediately in a single command.
+
+One spectrum file is annotated per run. With several `.mgf` or `.mzML` files in the input folder, the run logs a warning and takes `spectra_*` or the first file in alphabetical order, so either give each spectrum its own folder or pass `-i /input/<name>.mgf` (or `-e INPUT=/input/<name>.mgf`). Any auxiliary file the configuration names, such as a custom library (`library_extra`), internal standards (`is_peaks`), RT reference (`rt_ref`), or pre-trained HYDRA model (`rt_hydra_model_in`), can be placed in `/input`, `/output`, `/work`, or `/data`.
+
+You can also override paths, seed default parameters, or control thread counts directly via CLI flags or environment variables:
+
+```bash
+docker run --rm \
+  -v "$PWD:/work" \
+  zambonilab/lipidoracle \
+  -i /work/input/sample.mgf -o /work/results --threads 0
+```
+
+| Flag / Environment Variable | Purpose |
+| --- | --- |
+| `--init` | Write a default `lipidoracle.yaml` to the output folder and exit (`0`). |
+| `--run-defaults` / `LIPIDORACLE_RUN_DEFAULTS=1` | Write default `lipidoracle.yaml` if missing and run immediately in a single command. |
+| `-j <N>` / `--threads <N>` / `LIPIDORACLE_THREADS=<N>` | Override `PARAM.ncores` (`0` = auto-detect available OS/cgroup CPU cores). |
+| `--no-copy-input` / `LIPIDORACLE_NO_COPY_INPUT=1` | Skip copying the input `.mgf`/`.mzML` file into the output folder. |
+| `-i <PATH>` / `-o <DIR>` / `-p <YAML>` | Explicitly override input spectrum path (`INPUT`), output folder (`OUTPUT`), or YAML config (`PARAMS`). |
+| `--polarity <pos\|neg>` | Override precursor polarity inference. |
+| `-d` / `--debug`, `-q` / `--quiet` | Enable verbose debug logging or suppress progress output. |
+
+On Linux/macOS, add `--user $(id -u):$(id -g)` so the output files belong to you, and `-e HOST_OUTPUT=<OUTPUT-FOLDER>` so the printed `dashboard.html` path points directly to your host filesystem.
+
+The image includes runtime assets under `/data`, including the default YAML (`lipidoracle.yaml`), SPLASH internal standard libraries (`equisplash.csv`, `lightsplash.csv`, `ultimatesplash.csv`), the 2-minute RT reference anchor table (`rt_ref_2min.csv`), and the custom library template (`library_extra_template.csv`).
 
 ## 2. Prepare the input data
 
-LipidOracle reads **Mascot Generic Format (MGF)**. One `BEGIN IONS` to `END IONS` block is one spectrum. The parser accepts these fields case-insensitively:
+LipidOracle reads **Mascot Generic Format (MGF)** (`.mgf`) and **HUPO-PSI `.mzML`** files. In MGF, one `BEGIN IONS` to `END IONS` block is one spectrum. The parser accepts these fields case-insensitively:
 
 | Field | Required | Purpose |
 | --- | --- | --- |
-| `PEPMASS` | Yes | Precursor *m/z*. If a value follows the *m/z*, it is ignored. |
+| `PEPMASS` | Yes | Precursor *m/z*. For `MSLEVEL=3` scans, `PEPMASS` may be either the intact $\text{MS}^1$ precursor $m/z_1$ or the isolated $\text{MS}^2$ product ion $m/z_2$ (when `MS1_MZ` or a Thermo `ms3` filter string is present). |
 | `RTINSECONDS` or `RTINMINUTES` | Yes in practice | Retention time. Minutes are converted to seconds. |
-| `MSLEVEL` | Recommended | `1` for MS1 and `2` for MS2. Missing means MS2. |
+| `MSLEVEL` | Recommended | `1` for MS1, `2` for MS2, and `3` for $\text{MS}^3$. Missing means MS2 (unless the `TITLE` contains a `Full ms3 <mz1>@... <mz2>@...` filter string). |
 | `CHARGE` | Recommended | Determines polarity, for example `1+` or `1-`. Use `--polarity pos` or `--polarity neg` to override inference. |
+| `MS1_MZ` / `PRECURSOR_MZ`, `MS2_MZ` / `MS3_MZ` / `ISOLATION_MZ`, `PARENT_SCAN` | Optional ($\text{MS}^3$) | Explicit $\text{MS}^3$ transition metadata ($m/z_1 \to m/z_2$) and parent $\text{MS}^2$ scan index. Also parsed automatically from Thermo `Full ms3 <mz1>@cid... <mz2>@...` or `<mz1> > <mz2>` strings in `TITLE` and from `<precursorList>` in `.mzML`. |
 | `FEATURE_ID`, `INDEX`, `TITLE` | Optional | Preserved identifiers for output and dashboard review. |
-| `m/z intensity` lines | MS2 | Positive, finite fragment peaks. Empty MS2 blocks are discarded. |
+| `m/z intensity` lines | MS2 / $\text{MS}^3$ | Positive, finite fragment peaks. Empty MS2/$\text{MS}^3$ blocks are discarded. |
 
 Example MS2 block:
 
@@ -75,6 +87,23 @@ CHARGE=1+
 184.0733 55000
 522.3550 12100
 760.5850 8000
+END IONS
+```
+
+Example $\text{MS}^3$ block (`CID > UVPD`, `CID > EAD`, `CID > CID`, or `CID > OzID`, paired with a companion $\text{MS}^2$ scan or standalone):
+
+```text
+BEGIN IONS
+TITLE=FTMS + p NSI sps d Full ms3 760.5850@cid30.00 522.3550@uvpd213.00
+FEATURE_ID=124
+PEPMASS=522.3550
+RTINSECONDS=312.58
+MSLEVEL=3
+CHARGE=1+
+382.1989 14000
+384.2146 28500
+408.2146 26000
+410.2302 12500
 END IONS
 ```
 
@@ -93,11 +122,11 @@ Precursor records within ±0.002 Da and ±0.5 seconds are deduplicated during im
 Save the following as `lipidoracle.yaml` next to the MGF. This is a minimal routine MS1/MS2 run. `PARAM: {}` is intentional: it activates the individual documented parameter defaults while keeping the example minimal.
 
 ```yaml
-VERSION: 1.1.7
+VERSION: 1.1.20
 
 WORKFLOW:
   lipidoracle: true
-  stage2: legacy
+  stage2: qc-cid
   stage3: false
   rt_check: false
 
@@ -124,19 +153,19 @@ Useful flags, appended after the image name (for example `... zambonilab/lipidor
 ```yaml
 WORKFLOW:
   lipidoracle: true
-  stage2: legacy       # or qc-cid for first-principles QC-CID stage-2 simulation
+  stage2: qc-cid       # default; or legacy for empirical rule-based stage-2 simulation
   stage3: false
   rt_check: liri
   rt_ref: ''
 ```
 
-**Run EAD2 (or EAD3) for C=C and supported oxygen-site localization:**
+**Run EAD3 (or EAD2) for C=C, E/Z stereochemistry, and supported oxygen-site localization:**
 
 ```yaml
 WORKFLOW:
   lipidoracle: true
-  stage2: legacy       # or qc-ead for 10-20 eV QC-EAD stage-2 simulation
-  stage3: ead2
+  stage2: qc-cid       # default; or qc-ead for 10-20 eV QC-EAD stage-2 simulation
+  stage3: ead3
   rt_check: liri
 
 PARAM:
@@ -160,7 +189,7 @@ WORKFLOW:
 
 ### Required CSV schema
 
-The bundled [`data/library_extra_template.csv`](../data/library_extra_template.csv) is the starting point. It uses:
+The template `/data/library_extra_template.csv`, bundled in the image, is the starting point. It uses:
 
 ```csv
 lib_id,name,shorthand,formula,mass,adducts,score,rarity,chains,smiles
@@ -210,4 +239,4 @@ Practical recommendations:
 - Keep a changelog and version the library file. The output records library provenance, making a run reproducible only when the same library version is retained.
 - Review extra-library hits in the dashboard and compare `s2_score`, matched fragments, RT behavior, and ambiguity with internal-library results.
 
-See [Built-in library](built-in-library.md) for how extra libraries interact with the internal library, LipiDex, LipidBlast, rarity, and adduct settings.
+See [Built-in library](built-in-library.md) for how extra libraries interact with the internal library, rarity, and adduct settings.

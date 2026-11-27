@@ -27,7 +27,7 @@ file, and how to read the outputs.
 
 ## Run
 
-Input is a single `.mgf` carrying both MS1 and MS2 scans, stored in a local folder `<INPUT-FOLDER>`. 
+Input is a single `.mgf` or `.mzML` carrying both MS1 and MS2 scans, stored in a local folder `<INPUT-FOLDER>`. 
 
 Ensure Docker is installed locally. Refer to [Docker Desktop](https://docs.docker.com/desktop/) for installation instructions.
 
@@ -41,7 +41,8 @@ docker run --rm \
 ```
 
 If no `lipidoracle.yaml` is found in either input or output folder, LipidOracle writes a default one to the output folder and stops, so you
-can review it before the real run. The defaults use the internal library and the LiRI retention-time check. See
+can review it before the real run (pass `--run-defaults` to skip this step). The defaults use the internal library with the
+QC-CID stage-2 simulator and the HYDRA retention-time check. See
 [Parameters](https://zamboni-lab.github.io/lipidoracle/params.html) for the
 full reference.
 
@@ -56,21 +57,20 @@ Two ready-to-run datasets in `testdata/`:
 
 ## Paper data
 
-`paperdata/` holds the input files behind the four benchmarks of the LipidOracle paper, ready to
-re-run: the spectra each benchmark was acquired on, with the configuration it ran under - human
-plasma by CID, the EAD lipid standards in two acquisitions, the EAD mouse liver, and the UVPD
-standards. Nothing else is in there; the results and the scoring references live with the paper's
-data record.
+`paperdata/` holds the input files behind the six benchmarks of the LipidOracle paper, ready to
+re-run with LipidOracle `1.2.6`: the spectra each benchmark was acquired on, with the configuration
+it ran under - human plasma by CID, the EID C=C, *cis*/*trans* and oxylipin standards, the EID mouse
+liver, the UVPD standards, AMPP-derivatized plasma oxylipins by EID, and the NIST2020 CID ground truth
+(truth table only; the library is licensed). Nothing else is in there; the results and the scoring
+references live with the paper's data record.
 
-Each folder is flat and self-contained, so a configuration finds the files it names when the
-engine is run from that folder. `paperdata/README.md` gives the docker command, the one line per
-benchmark that changes, and where the spectra come from.
+Each folder is self-contained, so a configuration finds the files it names when the engine is
+run from that folder. Each has a `run.sh` with the exact command line of every run;
+`paperdata/README.md` describes them and where the spectra come from.
 
 ```bash
-docker run --rm \
-  -v <INPUT-FOLDER>:/input \
-  -v <OUTPUT-FOLDER>:/output \
-  zambonilab/lipidoracle:1.0.267
+cd paperdata/02_ead_standards
+bash run.sh        # zambonilab/lipidoracle:1.2.6, writes runs/<name>/
 ```
 
 ## License
