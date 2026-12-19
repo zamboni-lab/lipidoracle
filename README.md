@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/lipidoracle-lockup-dark-transparent.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/lipidoracle-lockup-light-transparent.svg">
+    <img alt="LipidOracle" src="docs/assets/lipidoracle-lockup-light-transparent.svg" height="96">
+  </picture>
+</p>
+
 # LipidOracle
 
 Lipid annotation from MS1 and MS2 spectra: accurate-mass matching, MS2 scoring, retention-time validation, C=C / oxidation localisation from EAD or UVPD data, etc.
