@@ -83,4 +83,6 @@ bash run.sh        # zambonilab/lipidoracle:1.2.6, writes runs/<name>/
 
 ## License
 
-LipidOracle is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). It may be used, modified, and redistributed for non-commercial purposes, subject to the license terms. Commercial use requires separate permission from the copyright holder.
+Copyright (c) 2026 ETH Zurich (Zamboni Lab). All rights reserved.
+
+LipidOracle is licensed under the **LipidOracle Noncommercial License 1.0** ([LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)) — strictly for noncommercial academic research, education, and personal study use. Any for-profit, commercial, fee-for-service (including core-facility or recharge-center billing, whether for-profit or non-profit), or clinical/diagnostic use — as well as redistribution, modification, or reverse engineering — is prohibited without a separate written commercial license from Zamboni Lab / ETH transfer at ETH Zurich.
